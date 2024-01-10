@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://b17fc60q8ll5j"]
+
+[ext_resource type="PackedScene" uid="uid://50jmcjpet1oc" path="res://Scenes/midi_analyzer.tscn" id="1_ulle0"]
+[ext_resource type="PackedScene" uid="uid://dix31boor70je" path="res://Scenes/piano_indicator.tscn" id="2_67vwy"]
+
+[node name="Main" type="Node"]
+
+[node name="MidiAnalyzer" parent="." instance=ExtResource("1_ulle0")]
+
+[node name="PianoIndicator" parent="." instance=ExtResource("2_67vwy")]
+
+[connection signal="chord_detected" from="MidiAnalyzer" to="PianoIndicator" method="_on_midi_analyzer_chord_detected"]
+[connection signal="melody_complete" from="MidiAnalyzer" to="PianoIndicator" method="_on_midi_analyzer_melody_complete"]
+[connection signal="note_pressed" from="MidiAnalyzer" to="PianoIndicator" method="_on_midi_analyzer_note_pressed"]
+[connection signal="note_released" from="MidiAnalyzer" to="PianoIndicator" method="_on_midi_analyzer_note_released"]
