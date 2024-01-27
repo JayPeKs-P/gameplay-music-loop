@@ -71,6 +71,5 @@ func _on_chord_analyzer_chord_detected(chordName):
 	chord_detected.emit(chordName)
 
 
-func _on_melody_analyzer_melody_complete(melodyNumber):
-	melody_complete.emit(melodyNumber)
-
+func _on_melody_analyzer_melody_complete(melodyName):
+	melody_complete.emit(melodyName)

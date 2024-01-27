@@ -29,6 +29,6 @@ func _on_melody_timer_timeout():
 	if(current_melody.size() > 0):
 		current_melody = [] + melody1
 
-func _on_melody_complete(melodyNumber):
-	if melodyNumber == 1:
+func _on_melody_complete(melodyName):
+	if melodyName == 1:
 		print("Melody 1 Complete!")

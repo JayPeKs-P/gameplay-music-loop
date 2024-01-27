@@ -7,6 +7,9 @@ extends Control
 @onready var event_list = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/EventList
 @onready var err = config.load("res://addons/GMLMK2/Config.cfg")
 
+signal chord_detected(chordName)
+signal melody_complete(melodyNumber)
+
 var is_adding = false
 var is_mapping = false
 var event_to_remap = Array()
@@ -103,3 +106,13 @@ func _on_input_button_pressed (button, chord):
 func _on_midi_analyzer_note_pressed(note_name):
 	if is_mapping:
 			event_to_remap.append(note_name)
+
+
+func _on_midi_analyzer_chord_detected(chordName):
+	chord_detected.emit(chordName)
+
+
+func _on_midi_analyzer_melody_complete(melodyName):
+	melody_complete.emit(melodyName)
+	
+

@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4p5eee3yteyx"]
+[gd_scene load_steps=3 format=3 uid="uid://vqhf51gnyueh"]
 
 [ext_resource type="Script" path="res://addons/GMLMK2/Interface.gd" id="1_316qx"]
 [ext_resource type="PackedScene" uid="uid://50jmcjpet1oc" path="res://addons/GMLMK2/MidiAnalyzer/midi_analyzer.tscn" id="2_vhrqm"]
@@ -40,4 +40,6 @@ size_flags_horizontal = 3
 
 [node name="MidiAnalyzer" parent="." instance=ExtResource("2_vhrqm")]
 
+[connection signal="chord_detected" from="MidiAnalyzer" to="." method="_on_midi_analyzer_chord_detected"]
+[connection signal="melody_complete" from="MidiAnalyzer" to="." method="_on_midi_analyzer_melody_complete"]
 [connection signal="note_pressed" from="MidiAnalyzer" to="." method="_on_midi_analyzer_note_pressed"]
