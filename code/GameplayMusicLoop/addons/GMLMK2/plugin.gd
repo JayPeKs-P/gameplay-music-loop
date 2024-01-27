@@ -1,7 +1,7 @@
 @tool
 extends EditorPlugin
 
-var interface = preload("res://addons/GMLMK2/Interface.tscn").instantiate()
+var interface = preload("res://addons/GMLMK2/Gameplay Music Loop.tscn").instantiate()
 
 func _enter_tree():
 	add_control_to_dock(EditorPlugin.DOCK_SLOT_LEFT_BL, interface)

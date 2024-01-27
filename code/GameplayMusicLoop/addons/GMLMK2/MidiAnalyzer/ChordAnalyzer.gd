@@ -1,3 +1,4 @@
+@tool
 extends Node
 
 signal chord_detected(chord, chordName)
@@ -5,11 +6,15 @@ signal chord_detected(chord, chordName)
 var noteDictionary = Dictionary()
 var octave_number = 0
 var c_chord = ["C5", "E5", "G5"]
+var config = ConfigFile.new()
+var chordDictionary = Dictionary()
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	_initiate_dictionary()
-	print(noteDictionary)
+	config.load("res://addons/GMLMK2/Config.cfg")
+	for key in config.get_section_keys("Chords"):
+		chordDictionary[key] = config.get_value("Chords", key)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -59,7 +64,9 @@ func _check_chords(chord, chordName):
 
 func _on_midi_analyzer_note_pressed(note_name):
 	noteDictionary[note_name] = true
-	_check_chords(c_chord, "C-Chord")
+	for chord in chordDictionary:
+		_check_chords(chordDictionary[chord], chord)
+
 
 
 func _on_midi_analyzer_note_released(note_name):

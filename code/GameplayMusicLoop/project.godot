@@ -21,7 +21,7 @@ project/assembly_name="GameplayMusicLoop"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GMLMK2/plugin.cfg", "res://addons/gml/plugin.cfg", "res://addons/plugin_refresher/plugin.cfg")
+enabled=PackedStringArray("res://addons/GMLMK2/plugin.cfg", "res://addons/plugin_refresher/plugin.cfg")
 
 [input]
 

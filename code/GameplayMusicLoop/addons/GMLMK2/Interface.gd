@@ -5,19 +5,24 @@ extends Control
 @onready var input_button_scene = preload("res://addons/GMLMK2/input_button.tscn")
 @onready var button_add_scene = preload("res://addons/GMLMK2/add_new_button.tscn")
 @onready var event_list = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/EventList
+@onready var err = config.load("res://addons/GMLMK2/Config.cfg")
 
 var is_adding = false
 var is_mapping = false
 var event_to_remap = Array()
 var remapping_button = null
+var config = ConfigFile.new()
 
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	config.load("res://addons/GMLMK2/Config.cfg")
 	_create_event_list()
 	_add_event_to_list()
 
+func _enter_tree():
+	pass
 
 func _add_event_to_list():
 	var add_button = button_add_scene.instantiate()
@@ -27,9 +32,22 @@ func _add_event_to_list():
 	
 
 func _create_event_list():
+	config.load("res://addons/GMLMK2/Config.cfg")
 	for item in event_list.get_children():
 		item.queue_free()
-
+	
+	if err != OK:
+		config.save("res://addons/GMLMK2/Saved_Data/config.cfg")
+	
+	for key in config.get_section_keys("Chords"):
+		print(config.get_value("Chords", key))
+		var button = input_button_scene.instantiate()
+		var action_label = button.find_child("LabelEvent")
+		var input_label = button.find_child("LabelInput")
+		action_label.text = key
+		for note in config.get_value("Chords", key):
+			input_label.text = input_label.text + "|" + note
+		event_list.add_child(button)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -68,16 +86,20 @@ func _on_input_button_pressed (button, chord):
 		is_mapping = false
 		
 		var description = ""
-		for event in event_to_remap.get_event():
-			description = description + event_to_remap[event]
-			chord.append(event_to_remap[event])
+		var counter = 0
+		for item in event_to_remap:
+			description = description + "|" + event_to_remap[counter]
+			chord.append(event_to_remap[counter])
+			counter = counter + 1
+		description = description + "|"
+		config.set_value("Chords", button.find_child("LabelEvent").text, chord)
 		
 		button.find_child("LabelInput").text = description
 		event_to_remap = Array()
-	
+		config.save("res://addons/GMLMK2/Config.cfg")
 
-func _input(event):
-	if is_mapping && event is InputEventKey:
-			event_to_remap.append(event)
-		
-	
+
+
+func _on_midi_analyzer_note_pressed(note_name):
+	if is_mapping:
+			event_to_remap.append(note_name)

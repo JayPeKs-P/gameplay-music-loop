@@ -1,3 +1,4 @@
+@tool
 extends Node
 
 signal note_pressed(note_name)
@@ -9,6 +10,7 @@ var pitch_names = Array()
 var octave_number = 0
 
 func _ready():
+	OS.close_midi_inputs()
 	OS.open_midi_inputs()
 	_print_connected_midi_inputs()
 	_create_pitch_name_array()

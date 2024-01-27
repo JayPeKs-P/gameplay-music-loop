@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b17fc60q8ll5j"]
 
-[ext_resource type="PackedScene" uid="uid://50jmcjpet1oc" path="res://Scenes/midi_analyzer.tscn" id="1_ulle0"]
+[ext_resource type="PackedScene" uid="uid://50jmcjpet1oc" path="res://addons/GMLMK2/MidiAnalyzer/midi_analyzer.tscn" id="1_ulle0"]
 [ext_resource type="PackedScene" uid="uid://dix31boor70je" path="res://Scenes/piano_indicator.tscn" id="2_67vwy"]
 
 [node name="Main" type="Node"]
