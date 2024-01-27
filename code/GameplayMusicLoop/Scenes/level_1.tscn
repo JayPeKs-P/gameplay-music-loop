@@ -1,34 +1,40 @@
 [gd_scene load_steps=4 format=3 uid="uid://rtw0tp1if0ah"]
 
-[ext_resource type="PackedScene" uid="uid://6cvnflneewf7" path="res://Scenes/player.tscn" id="1_i8v4p"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qoek4"]
-size = Vector2(1152, 184)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6026"]
-size = Vector2(40, 40)
+[ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_wl1lu"]
+[ext_resource type="PackedScene" uid="uid://bv5b4e6chcqb2" path="res://Scenes/Ground.tscn" id="2_jqf15"]
+[ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="3_neebi"]
 
 [node name="Level_1" type="Node2D"]
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_right = 1152.0
-offset_bottom = 648.0
-color = Color(0.0705882, 0.0705882, 0.431373, 1)
+[node name="Block" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(232, 480)
 
-[node name="Area2D" type="Area2D" parent="ColorRect"]
+[node name="Ground" parent="." instance=ExtResource("2_jqf15")]
+position = Vector2(576, 568)
 
-[node name="ColorRect2" type="ColorRect" parent="ColorRect/Area2D"]
-offset_top = 464.0
-offset_right = 1152.0
-offset_bottom = 648.0
-color = Color(0.00784314, 0.00784314, 0.117647, 1)
+[node name="Block2" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(248, 480)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/Area2D"]
-position = Vector2(576, 556)
-shape = SubResource("RectangleShape2D_qoek4")
+[node name="Block3" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(264, 480)
 
-[node name="Player" parent="." instance=ExtResource("1_i8v4p")]
-position = Vector2(261, 373)
+[node name="Block4" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(248, 464)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Player"]
-shape = SubResource("RectangleShape2D_i6026")
+[node name="Block5" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(264, 464)
+
+[node name="Block6" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(312, 464)
+
+[node name="Block7" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(368, 464)
+
+[node name="Block8" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(368, 480)
+
+[node name="Block9" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(384, 480)
+
+[node name="PlayChar" parent="." instance=ExtResource("3_neebi")]
+position = Vector2(72, 480)
