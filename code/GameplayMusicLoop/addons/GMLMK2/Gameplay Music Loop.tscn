@@ -1,10 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://vqhf51gnyueh"]
+[gd_scene load_steps=4 format=3 uid="uid://vqhf51gnyueh"]
 
 [ext_resource type="Script" path="res://addons/GMLMK2/Interface.gd" id="1_316qx"]
+[ext_resource type="PackedScene" uid="uid://b7lfows6pwqxj" path="res://addons/GMLMK2/system_button_divider.tscn" id="2_8gdxg"]
 [ext_resource type="PackedScene" uid="uid://50jmcjpet1oc" path="res://addons/GMLMK2/MidiAnalyzer/midi_analyzer.tscn" id="2_vhrqm"]
 
 [node name="Gameplay Music Loop" type="Control"]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,6 +38,9 @@ size_flags_vertical = 3
 [node name="EventList" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="SystemButtonDivider" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/EventList" instance=ExtResource("2_8gdxg")]
+layout_mode = 2
 
 [node name="MidiAnalyzer" parent="." instance=ExtResource("2_vhrqm")]
 

@@ -4,6 +4,8 @@ extends Control
 
 @onready var input_button_scene = preload("res://addons/GMLMK2/input_button.tscn")
 @onready var button_add_scene = preload("res://addons/GMLMK2/add_new_button.tscn")
+@onready var section_label = preload("res://addons/GMLMK2/section_names.tscn")
+@onready var system_section = preload("res://addons/GMLMK2/system_button_divider.tscn")
 @onready var event_list = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/EventList
 @onready var err = config.load("res://addons/GMLMK2/Config.cfg")
 
@@ -13,6 +15,12 @@ signal melody_complete(melodyNumber)
 var is_addingChord = false
 var is_addingMelody = false
 var is_mapping = false
+
+var is_deleting = false
+var button_to_delete = null
+var section_to_delete = ""
+var key_to_delete = ""
+
 var event_to_remap = Array()
 var remapping_button = null
 var config = ConfigFile.new()
@@ -23,42 +31,64 @@ var config = ConfigFile.new()
 func _ready():
 	config.load("res://addons/GMLMK2/Config.cfg")
 	visible = false
-	_create_event_list()
 	_add_event_to_list()
+	_create_event_list()
+	
 
 func _enter_tree():
 	pass
 
 func _add_event_to_list():
+	for item in event_list.get_children():
+		item.queue_free()
+	
+	var system_buttons = system_section.instantiate()
+	event_list.add_child(system_buttons)
+	
 	var addChord_button = button_add_scene.instantiate()
 	addChord_button.find_child("Label").text = "Add New Chord"
-	event_list.add_child(addChord_button)
+	system_buttons.add_child(addChord_button)
 	addChord_button.pressed.connect(_on_newChord_button_pressed.bind())
 	
 	var addMelody_button = button_add_scene.instantiate()
 	addMelody_button.find_child("Label").text = "Add New Melody"
-	event_list.add_child(addMelody_button)
+	system_buttons.add_child(addMelody_button)
 	addMelody_button.pressed.connect(_on_newMelody_button_pressed.bind())
+	
+	var delete_button = button_add_scene.instantiate()
+	delete_button.find_child("Label").text = "Delete Selected"
+	system_buttons.add_child(delete_button)
+	delete_button.pressed.connect(_on_delete_button_pressed.bind())
 	
 
 func _create_event_list():
 	config.load("res://addons/GMLMK2/Config.cfg")
-	for item in event_list.get_children():
-		item.queue_free()
 	
 	if err != OK:
 		config.save("res://addons/GMLMK2/Saved_Data/config.cfg")
 	
 	for section in config.get_sections():
+		var category = section_label.instantiate()
+		category.text = section
+		event_list.add_child(category)
+		
 		for key in config.get_section_keys(section):
 			var button = input_button_scene.instantiate()
 			var action_label = button.find_child("LabelEvent")
 			var input_label = button.find_child("LabelInput")
+			
 			action_label.text = key
+			
 			for note in config.get_value(section, key):
 				input_label.text = input_label.text + "|" + note
 			input_label.text = input_label.text + "|"
+			
 			event_list.add_child(button)
+			button.pressed.connect(_select_button_to_delete.bind(button, section, key))
+	
+	var category = section_label.instantiate()
+	category.text = "Recently Added"
+	event_list.add_child(category)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -107,6 +137,32 @@ func _on_newMelody_button_pressed():
 		is_addingMelody = false
 		
 	
+func _on_delete_button_pressed():
+	if is_deleting:
+		button_to_delete.queue_free()
+		config.erase_section_key(section_to_delete, key_to_delete)
+		
+		config.save("res://addons/GMLMK2/Config.cfg")
+		config.load("res://addons/GMLMK2/Config.cfg")
+		
+		is_deleting = false
+		button_to_delete = null
+		section_to_delete = ""
+		key_to_delete = ""
+
+
+func _select_button_to_delete(button, section, key):
+	if !is_deleting:
+		is_deleting = true
+		button_to_delete = button
+		section_to_delete = section
+		key_to_delete = key
+	else:
+		is_deleting = false
+		button_to_delete = null
+		section_to_delete = ""
+		key_to_delete = ""
+
 
 func _on_input_button_pressed (button, notes, section):
 	button.find_child("LabelEvent").editable = false
