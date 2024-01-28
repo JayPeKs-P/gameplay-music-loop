@@ -68,7 +68,6 @@ func _check_chords(chord, chordName):
 
 func _on_midi_analyzer_note_pressed(note_name):
 	noteDictionary[note_name] = true
-	config.load("res://addons/GMLMK2/Config.cfg")
 	for chord in chordDictionary:
 		_check_chords(chordDictionary[chord], chord)
 

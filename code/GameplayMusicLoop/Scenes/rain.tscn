@@ -24,4 +24,4 @@ script = ExtResource("1_s22io")
 
 [node name="Gameplay Music Loop" parent="." instance=ExtResource("2_ldw22")]
 
-[connection signal="chord_detected" from="Gameplay Music Loop" to="GPUParticles2D" method="_on_gameplay_music_loop_chord_detected"]
+[connection signal="melody_complete" from="Gameplay Music Loop" to="GPUParticles2D" method="_on_gameplay_music_loop_melody_complete"]

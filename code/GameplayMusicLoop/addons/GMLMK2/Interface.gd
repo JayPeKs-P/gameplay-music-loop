@@ -144,5 +144,4 @@ func _on_midi_analyzer_chord_detected(chordName):
 
 func _on_midi_analyzer_melody_complete(melodyName):
 	melody_complete.emit(melodyName)
-	
 

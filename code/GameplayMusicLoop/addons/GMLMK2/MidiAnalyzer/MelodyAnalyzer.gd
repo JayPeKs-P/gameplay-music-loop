@@ -1,16 +1,17 @@
 @tool
 extends Node
 
-signal melodyComplete(melodyNumber)
+signal melodyComplete(melodyName)
 
-var melody1 = ["G5", "D#5", "F5", "C6", "C6"]
-var current_melody
-var current_melody_number
+var current_melody = null
+var current_melody_name
+var config = ConfigFile.new()
+var melodyDictionary = Dictionary()
+var melodyNumber
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-		current_melody = [] + melody1
-		current_melody_number = 1
+	_initiate_melodydictionary()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -19,16 +20,29 @@ func _process(delta):
 
 
 func _on_midi_analyzer_note_pressed(note_name):
-	if current_melody.size() > 0 && note_name == current_melody[0]:
-		current_melody.pop_at(0)
-		$MelodyTimer.start()
-		if current_melody.size() == 0:
-			melodyComplete.emit(current_melody_number)
+	for melody in melodyDictionary:
+		if current_melody != null && current_melody[0] != note_name && melody == current_melody_name:
+			current_melody = null
+		if melodyDictionary[melody].size() > 0 && (note_name == melodyDictionary[melody][0] || (current_melody != null && current_melody_name == melody)):
+			if current_melody == null:
+				current_melody = [] +  melodyDictionary[melody]
+				current_melody_name = melody
+			if current_melody[0] == note_name:
+				current_melody.pop_at(0)
+				$MelodyTimer.start()
+			if current_melody.size() == 0:
+				melodyComplete.emit(current_melody_name)
 
 func _on_melody_timer_timeout():
-	if(current_melody.size() > 0):
-		current_melody = [] + melody1
+	if current_melody != null:
+		current_melody = null
 
 func _on_melody_complete(melodyName):
-	if melodyName == 1:
-		print("Melody 1 Complete!")
+	print(melodyName + " complete!")
+	current_melody = null
+
+func _initiate_melodydictionary():
+	config.load("res://addons/GMLMK2/Config.cfg")
+	for key in config.get_section_keys("Melodies"):
+		melodyDictionary[key] = config.get_value("Melodies", key)
+	melodyNumber = config.get_section_keys("Melodies").size()

@@ -11,6 +11,6 @@ func _process(delta):
 	pass
 
 
-func _on_gameplay_music_loop_chord_detected(chordName):
-	if chordName == "Rain-Chord":
+func _on_gameplay_music_loop_melody_complete(melodyName):
+	if melodyName == "Rain-Melody":
 		emitting = true
