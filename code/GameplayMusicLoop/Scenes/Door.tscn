@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://btu7pc7apfc3m"]
+
+[ext_resource type="Script" path="res://Scenes/Door.gd" id="1_b7n5j"]
+[ext_resource type="Texture2D" uid="uid://bfryo1bpg8m3k" path="res://Scenes/player_tex_placeholder.png" id="2_4k0jf"]
+[ext_resource type="PackedScene" uid="uid://vqhf51gnyueh" path="res://addons/GMLMK2/Gameplay Music Loop.tscn" id="3_ar156"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5783f"]
+size = Vector2(48, 16)
+
+[node name="Door" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_b7n5j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+scale = Vector2(3, 1)
+texture = ExtResource("2_4k0jf")
+region_enabled = true
+region_rect = Rect2(168, 80, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_5783f")
+
+[node name="Gameplay Music Loop" parent="." instance=ExtResource("3_ar156")]
+visible = false
+
+[connection signal="chord_detected" from="Gameplay Music Loop" to="." method="_on_gameplay_music_loop_chord_detected"]

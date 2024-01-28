@@ -5,23 +5,27 @@ signal chord_detected(chord, chordName)
 
 var noteDictionary = Dictionary()
 var octave_number = 0
-var c_chord = ["C5", "E5", "G5"]
+var chordNumber = 0
 var config = ConfigFile.new()
 var chordDictionary = Dictionary()
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	_initiate_dictionary()
-	config.load("res://addons/GMLMK2/Config.cfg")
-	for key in config.get_section_keys("Chords"):
-		chordDictionary[key] = config.get_value("Chords", key)
+	_initiate_notedictionary()
+	_initiate_chorddictionary()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
 
-func _initiate_dictionary():
+func _initiate_chorddictionary():
+	config.load("res://addons/GMLMK2/Config.cfg")
+	for key in config.get_section_keys("Chords"):
+		chordDictionary[key] = config.get_value("Chords", key)
+	chordNumber = config.get_section_keys("Chords").size()
+
+func _initiate_notedictionary():
 	noteDictionary["A" + str(octave_number)] = false
 	noteDictionary["Bb" + str(octave_number)] = false
 	noteDictionary["B" + str(octave_number)] = false
@@ -64,6 +68,7 @@ func _check_chords(chord, chordName):
 
 func _on_midi_analyzer_note_pressed(note_name):
 	noteDictionary[note_name] = true
+	config.load("res://addons/GMLMK2/Config.cfg")
 	for chord in chordDictionary:
 		_check_chords(chordDictionary[chord], chord)
 
@@ -74,4 +79,4 @@ func _on_midi_analyzer_note_released(note_name):
 
 
 func _on_chord_detected(chordName):
-	print(chordName)
+	pass

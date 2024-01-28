@@ -43,13 +43,13 @@ func _create_event_list():
 		config.save("res://addons/GMLMK2/Saved_Data/config.cfg")
 	
 	for key in config.get_section_keys("Chords"):
-		print(config.get_value("Chords", key))
 		var button = input_button_scene.instantiate()
 		var action_label = button.find_child("LabelEvent")
 		var input_label = button.find_child("LabelInput")
 		action_label.text = key
 		for note in config.get_value("Chords", key):
 			input_label.text = input_label.text + "|" + note
+		input_label.text = input_label.text + "|"
 		event_list.add_child(button)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -100,7 +100,7 @@ func _on_input_button_pressed (button, chord):
 		button.find_child("LabelInput").text = description
 		event_to_remap = Array()
 		config.save("res://addons/GMLMK2/Config.cfg")
-
+		config.load("res://addons/GMLMK2/Config.cfg")
 
 
 func _on_midi_analyzer_note_pressed(note_name):

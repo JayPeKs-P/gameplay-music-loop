@@ -62,10 +62,10 @@ func _create_pitch_name_array():
 	pitch_names.append("C" + str(octave_number))
 
 func _on_note_pressed(note_name):
-	print(note_name + " pressed")
+	pass
 
 func _on_note_released(note_name):
-	print(note_name + " released")
+	pass
 
 func _on_chord_analyzer_chord_detected(chordName):
 	chord_detected.emit(chordName)
