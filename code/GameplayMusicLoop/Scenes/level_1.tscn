@@ -55,4 +55,4 @@ position = Vector2(72, 480)
 position = Vector2(368, 464)
 
 [node name="Rain" parent="." instance=ExtResource("6_aot6j")]
-position = Vector2(576, 0)
+position = Vector2(608, -48)

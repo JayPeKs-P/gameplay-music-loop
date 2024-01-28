@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://50jmcjpet1oc" path="res://addons/GMLMK2/MidiAnalyzer/midi_analyzer.tscn" id="2_vhrqm"]
 
 [node name="Gameplay Music Loop" type="Control"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

@@ -21,6 +21,7 @@ var config = ConfigFile.new()
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	config.load("res://addons/GMLMK2/Config.cfg")
+	visible = false
 	_create_event_list()
 	_add_event_to_list()
 

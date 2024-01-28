@@ -7,25 +7,21 @@
 emission_shape = 3
 emission_box_extents = Vector3(100, 1, 1)
 particle_flag_disable_z = true
-gravity = Vector3(-20, 800, 0)
+gravity = Vector3(-80, 800, 0)
 orbit_velocity_min = 0.0
 orbit_velocity_max = 0.0
-scale_min = 0.2
+scale_max = 2.0
 color = Color(0, 0, 0, 1)
-collision_mode = 1
-collision_friction = 0.0
-collision_bounce = 0.29
 
 [node name="Rain" type="Node2D"]
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
 scale = Vector2(6, 1)
-amount = 10000
+amount = 5000
 process_material = SubResource("ParticleProcessMaterial_lumt0")
-lifetime = 5.0
+lifetime = 1.5
 script = ExtResource("1_s22io")
 
 [node name="Gameplay Music Loop" parent="." instance=ExtResource("2_ldw22")]
-visible = false
 
 [connection signal="chord_detected" from="Gameplay Music Loop" to="GPUParticles2D" method="_on_gameplay_music_loop_chord_detected"]
