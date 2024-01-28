@@ -6,13 +6,14 @@
 
 |  General Info  | |
 | ---|---|
-| Working Title | `Edit me!` |
-| Final Title | `Edit me!` |
-| Student | `Name`, `edit-me`@stud-mail.uni-wuerzburg.de, `s######` |
-| Target Platform(s) | `Edit me!` |
-| Start Date | 21.10.2019 |
+| Working Title | Gameplay Music Loop |
+| Final Title | Gameplay Music Loop |
+| Student | Jacob Dillmaier, jacob.dillmaier@stud-mail.uni-wuerzburg.de, s432298 |
+| Student | Julian Kalb, julian.kalb@stud-mail.uni-wuerzburg.de, s402363 |
+| Target Platform(s) | Computer(All OS) |
+| Start Date | 21.10.2023 |
 | Study Program | Games Engineering B.Sc.|
-| Engine Version | Unity 2021.3.11f1 or Unreal 5.0.3 |
+| Engine Version | Godot 4.1.3.stable |
 
 ### Abstract
 
