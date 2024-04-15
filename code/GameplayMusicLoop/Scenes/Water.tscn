@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://c53ql2wlrkyvg"]
+
+[ext_resource type="Script" path="res://Scenes/water.gd" id="1_df1gj"]
+[ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_hbpum"]
+
+[node name="Water" type="Node2D"]
+
+[node name="Water2" parent="." instance=ExtResource("1_hbpum")]
+rotation = 1.5708
+scale = Vector2(8.404, 23.53)
+collision_layer = 0
+script = ExtResource("1_df1gj")
+
+[node name="ColorRect" type="ColorRect" parent="Water2"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0, 0.364706, 0.709804, 1)
+
+[node name="Log" parent="Water2" instance=ExtResource("1_hbpum")]
+position = Vector2(-7.275, 0)
+scale = Vector2(0.242, 0.585)
+
+[node name="ColorRect" type="ColorRect" parent="Water2/Log"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.501961, 0.254902, 0, 1)

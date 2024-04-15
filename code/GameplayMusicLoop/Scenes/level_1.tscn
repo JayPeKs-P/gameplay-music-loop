@@ -1,19 +1,22 @@
-[gd_scene load_steps=7 format=3 uid="uid://rtw0tp1if0ah"]
+[gd_scene load_steps=9 format=3 uid="uid://rtw0tp1if0ah"]
 
+[ext_resource type="PackedScene" uid="uid://c53ql2wlrkyvg" path="res://Scenes/Water.tscn" id="1_lwnu0"]
 [ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_wl1lu"]
 [ext_resource type="PackedScene" uid="uid://bv5b4e6chcqb2" path="res://Scenes/Ground.tscn" id="2_jqf15"]
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="3_neebi"]
 [ext_resource type="PackedScene" uid="uid://dkodv6yb7hqf" path="res://Scenes/Platform.tscn" id="4_wdxg0"]
 [ext_resource type="PackedScene" uid="uid://btu7pc7apfc3m" path="res://Scenes/Door.tscn" id="5_jf4wi"]
 [ext_resource type="PackedScene" uid="uid://bym2w8ko6klob" path="res://Scenes/rain.tscn" id="6_aot6j"]
+[ext_resource type="Script" path="res://Scenes/Camera.gd" id="6_ct8di"]
 
 [node name="Level_1" type="Node2D"]
 
-[node name="Water" parent="." instance=ExtResource("1_wl1lu")]
-modulate = Color(0.145098, 0.196078, 1, 1)
-position = Vector2(1303, 659)
-rotation = 1.5708
-scale = Vector2(10, 28)
+[node name="Rain" parent="." instance=ExtResource("6_aot6j")]
+position = Vector2(1516, -61)
+scale = Vector2(2.5, 1)
+
+[node name="Water" parent="." instance=ExtResource("1_lwnu0")]
+position = Vector2(1340.02, 662)
 
 [node name="Block" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(232, 480)
@@ -22,7 +25,7 @@ position = Vector2(232, 480)
 position = Vector2(576, 568)
 
 [node name="Ground2" parent="." instance=ExtResource("2_jqf15")]
-position = Vector2(2013, 568)
+position = Vector2(2053, 568)
 
 [node name="Block2" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(248, 480)
@@ -57,9 +60,13 @@ position = Vector2(-24, 264)
 scale = Vector2(3, 28)
 
 [node name="BigWall3" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(1304, 624)
+position = Vector2(1330, 652)
 rotation = 1.5708
 scale = Vector2(3, 28)
+
+[node name="BigWall4" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(1175, 588)
+scale = Vector2(3, 5)
 
 [node name="DoorStopper" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(728, 392)
@@ -69,8 +76,9 @@ collision_mask = 2
 [node name="PlayChar" parent="." instance=ExtResource("3_neebi")]
 position = Vector2(72, 480)
 
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+script = ExtResource("6_ct8di")
+
 [node name="Platform" parent="." instance=ExtResource("4_wdxg0")]
 position = Vector2(368, 464)
-
-[node name="Rain" parent="." instance=ExtResource("6_aot6j")]
-position = Vector2(608, -48)

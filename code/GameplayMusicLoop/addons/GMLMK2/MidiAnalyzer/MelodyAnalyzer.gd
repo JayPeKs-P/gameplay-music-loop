@@ -38,7 +38,6 @@ func _on_melody_timer_timeout():
 		current_melody = null
 
 func _on_melody_complete(melodyName):
-	print(melodyName + " complete!")
 	current_melody = null
 
 func _initiate_melodydictionary():
