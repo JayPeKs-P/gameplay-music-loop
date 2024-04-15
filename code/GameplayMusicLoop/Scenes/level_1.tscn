@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://rtw0tp1if0ah"]
+[gd_scene load_steps=15 format=3 uid="uid://rtw0tp1if0ah"]
 
 [ext_resource type="PackedScene" uid="uid://c53ql2wlrkyvg" path="res://Scenes/Water.tscn" id="1_lwnu0"]
 [ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_wl1lu"]
@@ -10,7 +10,38 @@
 [ext_resource type="Script" path="res://Scenes/Camera.gd" id="6_ct8di"]
 [ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Elevator.tscn" id="9_ucgqk"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2oyr1"]
+
+[sub_resource type="Gradient" id="Gradient_h63gd"]
+offsets = PackedFloat32Array(0.0193548, 1)
+colors = PackedColorArray(0.237539, 0.237539, 0.237539, 1, 0.239216, 0.239216, 0.239216, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8l8j0"]
+gradient = SubResource("Gradient_h63gd")
+
+[sub_resource type="Gradient" id="Gradient_o7vka"]
+offsets = PackedFloat32Array(0, 0.703226)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3oyf1"]
+gradient = SubResource("Gradient_o7vka")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="Level_1" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+script = ExtResource("6_ct8di")
+
+[node name="Background" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_2oyr1")
+position = Vector2(2145, 135.5)
+scale = Vector2(68.7188, 16.1094)
+texture = SubResource("GradientTexture2D_8l8j0")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
 
 [node name="Rain" parent="." instance=ExtResource("6_aot6j")]
 position = Vector2(2072, -47)
@@ -18,39 +49,6 @@ scale = Vector2(3.5, 1)
 
 [node name="Water" parent="." instance=ExtResource("1_lwnu0")]
 position = Vector2(1340.02, 662)
-
-[node name="Block" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(232, 480)
-
-[node name="Ground" parent="." instance=ExtResource("2_jqf15")]
-position = Vector2(576, 568)
-
-[node name="Ground2" parent="." instance=ExtResource("2_jqf15")]
-position = Vector2(2053, 568)
-
-[node name="Ground3" parent="." instance=ExtResource("2_jqf15")]
-position = Vector2(3541, 568)
-
-[node name="Block2" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(248, 480)
-
-[node name="Block3" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(264, 480)
-
-[node name="Block4" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(248, 464)
-
-[node name="Block5" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(264, 464)
-
-[node name="Block7" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(464, 464)
-
-[node name="Block8" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(464, 480)
-
-[node name="Block9" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(480, 480)
 
 [node name="Door" parent="." instance=ExtResource("5_jf4wi")]
 position = Vector2(728, 464)
@@ -81,15 +79,24 @@ position = Vector2(728, 392)
 collision_layer = 2
 collision_mask = 2
 
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+position = Vector2(213, 352)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D3" type="PointLight2D" parent="."]
+position = Vector2(551, 329)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
 [node name="PlayChar" parent="." instance=ExtResource("3_neebi")]
 position = Vector2(72, 480)
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(576, 324)
-script = ExtResource("6_ct8di")
-
-[node name="Platform" parent="." instance=ExtResource("4_wdxg0")]
-position = Vector2(368, 464)
 
 [node name="Block6" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(3005, 480)
@@ -126,3 +133,45 @@ position = Vector2(2653, 464)
 
 [node name="Elevator" parent="." instance=ExtResource("9_ucgqk")]
 position = Vector2(2004, 480)
+
+[node name="Platform" parent="." instance=ExtResource("4_wdxg0")]
+position = Vector2(368, 464)
+
+[node name="Stairs" type="Node" parent="."]
+
+[node name="Block" parent="Stairs" instance=ExtResource("1_wl1lu")]
+position = Vector2(232, 480)
+
+[node name="Block2" parent="Stairs" instance=ExtResource("1_wl1lu")]
+position = Vector2(248, 480)
+
+[node name="Block3" parent="Stairs" instance=ExtResource("1_wl1lu")]
+position = Vector2(264, 480)
+
+[node name="Block4" parent="Stairs" instance=ExtResource("1_wl1lu")]
+position = Vector2(248, 464)
+
+[node name="Block5" parent="Stairs" instance=ExtResource("1_wl1lu")]
+position = Vector2(264, 464)
+
+[node name="Stairs2" type="Node" parent="."]
+
+[node name="Block7" parent="Stairs2" instance=ExtResource("1_wl1lu")]
+position = Vector2(464, 464)
+
+[node name="Block8" parent="Stairs2" instance=ExtResource("1_wl1lu")]
+position = Vector2(464, 480)
+
+[node name="Block9" parent="Stairs2" instance=ExtResource("1_wl1lu")]
+position = Vector2(480, 480)
+
+[node name="Ground" type="Node" parent="."]
+
+[node name="Ground" parent="Ground" instance=ExtResource("2_jqf15")]
+position = Vector2(576, 568)
+
+[node name="Ground2" parent="Ground" instance=ExtResource("2_jqf15")]
+position = Vector2(2053, 568)
+
+[node name="Ground3" parent="Ground" instance=ExtResource("2_jqf15")]
+position = Vector2(3541, 568)

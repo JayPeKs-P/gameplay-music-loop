@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://dj8b1ju6ruygq"]
+[gd_scene load_steps=4 format=3 uid="uid://dj8b1ju6ruygq"]
 
 [ext_resource type="Texture2D" uid="uid://oxkbwlu268dr" path="res://Scenes/placeholder_texture.png" id="1_28i45"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4qw1d"]
 size = Vector2(16, 16)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7baya"]
+polygon = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
 
 [node name="Block" type="StaticBody2D"]
 
@@ -14,3 +17,6 @@ region_rect = Rect2(584, 432, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_4qw1d")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_7baya")

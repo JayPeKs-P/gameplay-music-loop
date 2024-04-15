@@ -1,10 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://dkodv6yb7hqf"]
+[gd_scene load_steps=5 format=3 uid="uid://dkodv6yb7hqf"]
 
 [ext_resource type="Script" path="res://Scenes/Platform.gd" id="1_k8eqw"]
 [ext_resource type="Texture2D" uid="uid://bfryo1bpg8m3k" path="res://Scenes/player_tex_placeholder.png" id="2_gbhjn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5783f"]
 size = Vector2(48, 16)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7b3ji"]
+resource_local_to_scene = true
+polygon = PackedVector2Array(-24, -8, -24, 8, 24, 8, 24, -8)
 
 [node name="Platform" type="CharacterBody2D"]
 script = ExtResource("1_k8eqw")
@@ -17,3 +21,6 @@ region_rect = Rect2(168, 80, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_5783f")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_7b3ji")
