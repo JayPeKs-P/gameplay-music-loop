@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://rtw0tp1if0ah"]
+[gd_scene load_steps=10 format=3 uid="uid://rtw0tp1if0ah"]
 
 [ext_resource type="PackedScene" uid="uid://c53ql2wlrkyvg" path="res://Scenes/Water.tscn" id="1_lwnu0"]
 [ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_wl1lu"]
@@ -8,12 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://btu7pc7apfc3m" path="res://Scenes/Door.tscn" id="5_jf4wi"]
 [ext_resource type="PackedScene" uid="uid://bym2w8ko6klob" path="res://Scenes/rain.tscn" id="6_aot6j"]
 [ext_resource type="Script" path="res://Scenes/Camera.gd" id="6_ct8di"]
+[ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Elevator.tscn" id="9_ucgqk"]
 
 [node name="Level_1" type="Node2D"]
 
 [node name="Rain" parent="." instance=ExtResource("6_aot6j")]
-position = Vector2(1516, -61)
-scale = Vector2(2.5, 1)
+position = Vector2(2072, -47)
+scale = Vector2(3.5, 1)
 
 [node name="Water" parent="." instance=ExtResource("1_lwnu0")]
 position = Vector2(1340.02, 662)
@@ -26,6 +27,9 @@ position = Vector2(576, 568)
 
 [node name="Ground2" parent="." instance=ExtResource("2_jqf15")]
 position = Vector2(2053, 568)
+
+[node name="Ground3" parent="." instance=ExtResource("2_jqf15")]
+position = Vector2(3541, 568)
 
 [node name="Block2" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(248, 480)
@@ -55,17 +59,21 @@ position = Vector2(728, 464)
 position = Vector2(728, 216)
 scale = Vector2(3, 28)
 
+[node name="BigWall5" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2052, 384)
+scale = Vector2(3, 13)
+
 [node name="BigWall2" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(-24, 264)
 scale = Vector2(3, 28)
 
 [node name="BigWall3" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(1330, 652)
+position = Vector2(1314, 636)
 rotation = 1.5708
-scale = Vector2(3, 28)
+scale = Vector2(1.5, 20.5)
 
 [node name="BigWall4" parent="." instance=ExtResource("1_wl1lu")]
-position = Vector2(1175, 588)
+position = Vector2(1174, 584)
 scale = Vector2(3, 5)
 
 [node name="DoorStopper" parent="." instance=ExtResource("1_wl1lu")]
@@ -82,3 +90,39 @@ script = ExtResource("6_ct8di")
 
 [node name="Platform" parent="." instance=ExtResource("4_wdxg0")]
 position = Vector2(368, 464)
+
+[node name="Block6" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(3005, 480)
+
+[node name="Block10" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2973, 480)
+
+[node name="Block11" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2989, 480)
+
+[node name="Block12" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2973, 464)
+
+[node name="Block13" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2989, 464)
+
+[node name="Block14" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2589, 480)
+
+[node name="Block15" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2605, 480)
+
+[node name="Block16" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2621, 480)
+
+[node name="Block17" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2605, 464)
+
+[node name="Block18" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(2621, 464)
+
+[node name="Platform2" parent="." instance=ExtResource("4_wdxg0")]
+position = Vector2(2653, 464)
+
+[node name="Elevator" parent="." instance=ExtResource("9_ucgqk")]
+position = Vector2(2004, 480)

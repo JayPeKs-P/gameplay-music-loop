@@ -1,7 +1,6 @@
 @tool
 extends Control
 
-
 @onready var input_button_scene = preload("res://addons/GMLMK2/input_button.tscn")
 @onready var button_add_scene = preload("res://addons/GMLMK2/add_new_button.tscn")
 @onready var section_label = preload("res://addons/GMLMK2/section_names.tscn")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmahmpp8xr435"]
+
+[ext_resource type="PackedScene" uid="uid://dkodv6yb7hqf" path="res://Scenes/Platform.tscn" id="1_ld7xi"]
+[ext_resource type="Script" path="res://Scenes/Elevator.gd" id="2_w66f0"]
+
+[node name="Elevator" type="Node2D"]
+
+[node name="Elevator" parent="." instance=ExtResource("1_ld7xi")]
+script = ExtResource("2_w66f0")
