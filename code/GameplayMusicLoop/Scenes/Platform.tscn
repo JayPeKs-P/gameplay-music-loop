@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://dkodv6yb7hqf"]
+[gd_scene load_steps=4 format=3 uid="uid://dkodv6yb7hqf"]
 
 [ext_resource type="Script" path="res://Scenes/Platform.gd" id="1_k8eqw"]
 [ext_resource type="Texture2D" uid="uid://bfryo1bpg8m3k" path="res://Scenes/player_tex_placeholder.png" id="2_gbhjn"]
-[ext_resource type="PackedScene" uid="uid://vqhf51gnyueh" path="res://addons/GMLMK2/Gameplay Music Loop.tscn" id="3_h3bcd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5783f"]
 size = Vector2(48, 16)
@@ -18,8 +17,3 @@ region_rect = Rect2(168, 80, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_5783f")
-
-[node name="Gameplay Music Loop" parent="." instance=ExtResource("3_h3bcd")]
-visible = false
-
-[connection signal="chord_detected" from="Gameplay Music Loop" to="." method="_on_gameplay_music_loop_chord_detected"]

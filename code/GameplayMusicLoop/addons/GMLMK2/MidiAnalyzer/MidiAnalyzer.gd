@@ -8,6 +8,7 @@ signal chord_detected(chordName)
 signal melody_complete(melodyNumber)
 
 static var playedChord = ""
+static var playedMelody = ""
 
 var pitch_names = Array()
 var octave_number = 0
@@ -72,9 +73,12 @@ func _on_note_released(note_name):
 
 func _on_chord_analyzer_chord_detected(chordName):
 	playedChord = chordName
-	
+
+func _on_melody_analyzer_melody_complete(melodyName):
+	playedMelody = melodyName
+
 static func get_played_chord():
 	return playedChord
 
-func _on_melody_analyzer_melody_complete(melodyName):
-	melody_complete.emit(melodyName)
+static func get_played_melody():
+	return playedMelody
