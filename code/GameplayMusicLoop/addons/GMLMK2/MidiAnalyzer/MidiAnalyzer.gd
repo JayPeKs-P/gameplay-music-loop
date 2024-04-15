@@ -1,10 +1,13 @@
 @tool
 extends Node
+class_name MidiAnalyzer
 
 signal note_pressed(note_name)
 signal note_released(note_name)
 signal chord_detected(chordName)
 signal melody_complete(melodyNumber)
+
+static var playedChord = ""
 
 var pitch_names = Array()
 var octave_number = 0
@@ -68,8 +71,10 @@ func _on_note_released(note_name):
 	pass
 
 func _on_chord_analyzer_chord_detected(chordName):
-	chord_detected.emit(chordName)
-
+	playedChord = chordName
+	
+static func get_played_chord():
+	return playedChord
 
 func _on_melody_analyzer_melody_complete(melodyName):
 	melody_complete.emit(melodyName)

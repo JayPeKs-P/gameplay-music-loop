@@ -12,7 +12,6 @@ func _physics_process(delta):
 	move_and_slide()
 	if DoorChord == true:
 		velocity.y = -SPEED
-
-func _on_gameplay_music_loop_chord_detected(chordName):
-	if chordName == "Door-Chord":
+		
+	if(MidiAnalyzer.get_played_chord() == "Door-Chord"):
 		DoorChord = true

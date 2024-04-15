@@ -9,11 +9,20 @@
 
 [node name="Level_1" type="Node2D"]
 
+[node name="Water" parent="." instance=ExtResource("1_wl1lu")]
+modulate = Color(0.145098, 0.196078, 1, 1)
+position = Vector2(1303, 659)
+rotation = 1.5708
+scale = Vector2(10, 28)
+
 [node name="Block" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(232, 480)
 
 [node name="Ground" parent="." instance=ExtResource("2_jqf15")]
 position = Vector2(576, 568)
+
+[node name="Ground2" parent="." instance=ExtResource("2_jqf15")]
+position = Vector2(2013, 568)
 
 [node name="Block2" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(248, 480)
@@ -41,6 +50,15 @@ position = Vector2(728, 464)
 
 [node name="BigWall" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(728, 216)
+scale = Vector2(3, 28)
+
+[node name="BigWall2" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(-24, 264)
+scale = Vector2(3, 28)
+
+[node name="BigWall3" parent="." instance=ExtResource("1_wl1lu")]
+position = Vector2(1304, 624)
+rotation = 1.5708
 scale = Vector2(3, 28)
 
 [node name="DoorStopper" parent="." instance=ExtResource("1_wl1lu")]
