@@ -79,16 +79,8 @@ position = Vector2(728, 392)
 collision_layer = 2
 collision_mask = 2
 
-[node name="PointLight2D2" type="PointLight2D" parent="."]
-position = Vector2(213, 352)
-scale = Vector2(10, 10)
-shadow_enabled = true
-shadow_color = Color(0, 0, 0, 0.831373)
-shadow_filter_smooth = 4.5
-texture = SubResource("GradientTexture2D_3oyf1")
-
 [node name="PointLight2D3" type="PointLight2D" parent="."]
-position = Vector2(551, 329)
+position = Vector2(545, 327)
 scale = Vector2(10, 10)
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.831373)
@@ -97,6 +89,14 @@ texture = SubResource("GradientTexture2D_3oyf1")
 
 [node name="PlayChar" parent="." instance=ExtResource("3_neebi")]
 position = Vector2(72, 480)
+
+[node name="PointLight2D2" type="PointLight2D" parent="PlayChar"]
+position = Vector2(1.52588e-05, 0)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
 
 [node name="Block6" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(3005, 480)
