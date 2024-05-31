@@ -37,6 +37,9 @@ func _ready():
 func _enter_tree():
 	pass
 
+#weird bug appears when trying to add a remap button on my laptop: the button gets added after 
+#the "new chord" button, the "new melody" button however does not get added. instead a "new event" 
+#button is added between remap and delete.
 func _add_event_to_list():
 	for item in event_list.get_children():
 		item.queue_free()
@@ -53,6 +56,11 @@ func _add_event_to_list():
 	addMelody_button.find_child("Label").text = "Add New Melody"
 	system_buttons.add_child(addMelody_button)
 	addMelody_button.pressed.connect(_on_newMelody_button_pressed.bind())
+	
+	#var remap_button = button_add_scene.instantiate()
+	#addMelody_button.find_child("Label").text = "Remap"
+	#system_buttons.add_child(remap_button)
+	#addMelody_button.pressed.connect(_on_remap_button_pressed.bind())
 	
 	var delete_button = button_add_scene.instantiate()
 	delete_button.find_child("Label").text = "Delete Selected"
@@ -75,6 +83,7 @@ func _create_event_list():
 			var button = input_button_scene.instantiate()
 			var action_label = button.find_child("LabelEvent")
 			var input_label = button.find_child("LabelInput")
+			var changeable = false
 			
 			action_label.text = key
 			
@@ -83,6 +92,7 @@ func _create_event_list():
 			input_label.text = input_label.text + "|"
 			
 			event_list.add_child(button)
+			
 			button.pressed.connect(_select_button_to_delete.bind(button, section, key))
 	
 	var category = section_label.instantiate()
@@ -135,7 +145,10 @@ func _on_newMelody_button_pressed():
 	else:
 		is_addingMelody = false
 		
-	
+func _on_remap_button_pressed():
+	pass
+
+
 func _on_delete_button_pressed():
 	if is_deleting:
 		button_to_delete.queue_free()
@@ -149,14 +162,28 @@ func _on_delete_button_pressed():
 		section_to_delete = ""
 		key_to_delete = ""
 
-
+#this function lets you select a Chord/Meldody button, by changing the "editable" attribute of the
+#label. furthermore, it erases the old key in the config and creates a new one. 
+#it also prevents multiselect, by changing the attribute back, if another button is pressed.
 func _select_button_to_delete(button, section, key):
-	if !is_deleting:
+	
+	if !button.find_child("LabelEvent").editable:
+		button.find_child("LabelEvent").editable = true
+		if is_deleting:
+			button_to_delete.find_child("LabelEvent").editable = false
 		is_deleting = true
 		button_to_delete = button
 		section_to_delete = section
 		key_to_delete = key
 	else:
+		button.find_child("LabelEvent").editable = false
+		var key_value = config.get_value(section_to_delete, key_to_delete)
+		config.set_value(section_to_delete, button.find_child("LabelEvent").text, key_value)
+		config.erase_section_key(section_to_delete, key_to_delete)
+		
+		config.save("res://addons/GMLMK2/Config.cfg")
+		config.load("res://addons/GMLMK2/Config.cfg")
+		
 		is_deleting = false
 		button_to_delete = null
 		section_to_delete = ""
