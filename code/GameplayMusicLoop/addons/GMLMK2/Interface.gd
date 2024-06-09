@@ -39,7 +39,8 @@ func _enter_tree():
 
 #weird bug appears when trying to add a remap button on my laptop: the button gets added after 
 #the "new chord" button, the "new melody" button however does not get added. instead a "new event" 
-#button is added between remap and delete.
+#button is added between remap and delete. -> seems to be win 11 related
+
 func _add_event_to_list():
 	for item in event_list.get_children():
 		item.queue_free()
