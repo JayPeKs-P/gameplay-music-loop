@@ -1,7 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=9 format=3 uid="uid://bgdsnhwvcdcxj"]
 
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
-[ext_resource type="Script" path="res://Scenes/Camera_lvl2.gd" id="1_uoyvv"]
 [ext_resource type="PackedScene" uid="uid://tp5y3uroj80o" path="res://Scenes/poly_floor.tscn" id="2_urq8l"]
 [ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Elevator.tscn" id="4_57k8q"]
 
@@ -25,10 +24,6 @@ metadata/_snap_enabled = true
 
 [node name="level_2" type="Node2D"]
 
-[node name="Camera 2D" type="Camera2D" parent="."]
-position_smoothing_speed = 15.0
-script = ExtResource("1_uoyvv")
-
 [node name="Background" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_fdftf")
 position = Vector2(4640, -464)
@@ -36,7 +31,6 @@ scale = Vector2(173.125, 50.9219)
 texture = SubResource("GradientTexture2D_er5gr")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="PlayChar" parent="." instance=ExtResource("1_sjsb3")]

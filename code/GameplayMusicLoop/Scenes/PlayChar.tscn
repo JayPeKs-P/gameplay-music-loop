@@ -18,3 +18,5 @@ region_rect = Rect2(168, 80, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_5783f")
+
+[node name="Camera2D" type="Camera2D" parent="."]
