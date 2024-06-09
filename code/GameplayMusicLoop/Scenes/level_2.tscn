@@ -1,8 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=10 format=3 uid="uid://bgdsnhwvcdcxj"]
 
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
 [ext_resource type="Script" path="res://Scenes/Camera_lvl2.gd" id="1_uoyvv"]
 [ext_resource type="PackedScene" uid="uid://tp5y3uroj80o" path="res://Scenes/poly_floor.tscn" id="2_urq8l"]
+[ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Elevator.tscn" id="4_57k8q"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fdftf"]
+
+[sub_resource type="Gradient" id="Gradient_h63gd"]
+colors = PackedColorArray(0.237539, 0.237539, 0.237539, 1, 0.239216, 0.239216, 0.239216, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_er5gr"]
+gradient = SubResource("Gradient_h63gd")
 
 [sub_resource type="Gradient" id="Gradient_gy6ar"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -16,8 +25,19 @@ metadata/_snap_enabled = true
 
 [node name="level_2" type="Node2D"]
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera 2D" type="Camera2D" parent="."]
+position_smoothing_speed = 15.0
 script = ExtResource("1_uoyvv")
+
+[node name="Background" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_fdftf")
+position = Vector2(4640, -464)
+scale = Vector2(173.125, 50.9219)
+texture = SubResource("GradientTexture2D_er5gr")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0, 0, 0, 1)
 
 [node name="PlayChar" parent="." instance=ExtResource("1_sjsb3")]
 
@@ -25,13 +45,18 @@ script = ExtResource("1_uoyvv")
 texture = SubResource("GradientTexture2D_vbxm8")
 texture_scale = 12.23
 
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(624, -240)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
 [node name="poly_floor" parent="." instance=ExtResource("2_urq8l")]
-position = Vector2(-256, -184)
+position = Vector2(-296, -272)
 
 [node name="floor_block" parent="poly_floor" index="0"]
-polygon = PackedVector2Array(128, -136, 104, -72, 96, 64, 96, 128, 104, 160, 104, 176, 112, 192, 112, 200, 192, 200, 352, 184, 504, 184, 688, 176, 912, 184, 1152, 184, 1280, 184, 1280, 248, 1264, 376, 1264, 504, 1264, 632, -8, 632, -448, 632, -448, -200, 128, -200)
+polygon = PackedVector2Array(104, 280, 360, 280, 424, 280, 552, 272, 600, 272, 680, 256, 728, 240, 776, 232, 816, 232, 872, 232, 912, 224, 960, 216, 1016, 192, 1096, 192, 1120, 240, 1128, 336, 1128, 400, 1152, 408, 1168, 408, 1192, 400, 1192, 336, 1200, 272, 1200, 240, 1224, 184, 1288, 168, 1344, 192, 1448, 208, 1576, 216, 1712, 232, 1912, 216, 1984, 192, 2080, 176, 2152, 192, 2208, 208, 2344, 208, 2344, 144, 2344, 24, 2344, -88, 2344, -272, 2440, -272, 2520, -272, 2584, -272, 2608, -280, 2792, -248, 2928, -232, 2944, -152, 2960, -112, 2968, -80, 2952, -40, 2944, -8, 2968, 0, 2976, 16, 2944, 56, 2968, 96, 3000, 120, 3072, 136, 3144, 136, 3208, 112, 3240, 48, 3264, -32, 3272, -136, 3272, -232, 3312, -232, 3424, -216, 3520, -168, 3656, -128, 3800, -56, 3864, -24, 3896, 8, 3896, 64, 3888, 120, 3896, 168, 3896, 168, 3928, 224, 3976, 240, 4048, 232, 4136, 224, 4200, 192, 4328, 176, 4392, 152, 4400, 112, 4408, 72, 4408, 32, 4432, 0, 4496, -8, 4640, 0, 4744, 0, 4920, -8, 5048, -8, 5192, -8, 5296, -8, 5504, -8, 5592, 48, 5752, 0, 5816, 0, 5896, 0, 5976, 0, 6072, 0, 6120, 0, 6120, -48, 6120, -120, 6104, -368, 6104, -560, 6376, -560, 6384, 464, 6384, 832, 5416, 832, 4376, 832, 3376, 832, 2248, 832, 1240, 824, 56, 824, -536, 816, -536, 520, -536, 72, -536, -312, -536, -560, 104, -560, 104, -440, 112, -240, -144, -216, -232, -104, -264, 16, -248, 96, -224, 192, -248, 240, -224, 288, -112, 312)
 
-[node name="floor_block_2" type="Polygon2D" parent="poly_floor"]
-polygon = PackedVector2Array(1472, 184, 1752, 184, 1976, 200, 2304, 184, 2304, 312, 2304, 632, 1664, 632, 1472, 632, 1464, 392, 1488, 248)
+[node name="Elevator" parent="." instance=ExtResource("4_57k8q")]
+position = Vector2(2016, -80)
 
 [editable path="poly_floor"]

@@ -12,12 +12,12 @@
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2oyr1"]
 
-[sub_resource type="Gradient" id="Gradient_h63gd"]
+[sub_resource type="Gradient" id="Gradient_yxoeh"]
 offsets = PackedFloat32Array(0.0193548, 1)
 colors = PackedColorArray(0.237539, 0.237539, 0.237539, 1, 0.239216, 0.239216, 0.239216, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_8l8j0"]
-gradient = SubResource("Gradient_h63gd")
+gradient = SubResource("Gradient_yxoeh")
 
 [sub_resource type="Gradient" id="Gradient_o7vka"]
 offsets = PackedFloat32Array(0, 0.703226)

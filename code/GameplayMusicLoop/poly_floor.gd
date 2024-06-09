@@ -1,9 +1,9 @@
 @tool
 extends StaticBody2D
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	
 	if not Engine.is_editor_hint():
 		var coll := CollisionPolygon2D.new()
 		coll.polygon = $floor_block.polygon
