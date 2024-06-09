@@ -79,6 +79,9 @@ func _on_melody_analyzer_melody_complete(melodyName):
 
 static func get_played_chord():
 	return playedChord
+	playedChord = ""
 
 static func get_played_melody():
+	print(playedMelody)
 	return playedMelody
+	playedMelody = ""
