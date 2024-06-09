@@ -3,6 +3,8 @@ extends Node
 var movingUp = false
 var atTop = false
 var movingDown = false
+var moving = false
+var atBottom
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -11,17 +13,22 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if(MidiAnalyzer.get_played_melody() == "Elevator-Melody"):
-		movingUp = true
-	if(movingUp && self.position.y > 288):
-		self.position.y -= 3
-	if(movingUp && self.position.y <= 288):
+	if(MidiAnalyzer.get_played_melody() == "Elevator-Melody"  && !movingUp && !atTop && !movingDown && !moving):
+		atBottom = true
+		moving = true
+	if(moving && movingUp && self.position.y > 288):
+		self.position.y -= 2
+	if(moving && movingUp && self.position.y <= 288):
 		atTop = true
 		movingUp = false
-	if(atTop && $"../PlayChar".position.y > 250):
+	if(moving && atTop && $"../PlayChar".position.y > 380):
 		atTop = false
 		movingDown = true
-	if(movingDown && self.position.y < 480):
-		self.position.y += 3
-	if(movingDown && self.position.y >= 480):
+	if(moving && movingDown && self.position.y < 480):
+		self.position.y += 2
+	if(moving && movingDown && self.position.y >= 480):
 		movingDown = false
+		atBottom = true
+	if(moving && atBottom && ($"../PlayChar".position.x < self.position.x + 10 && $"../PlayChar".position.x > self.position.x - 10)):
+		movingUp = true
+		atBottom = false

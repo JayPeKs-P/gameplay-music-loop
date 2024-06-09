@@ -8,6 +8,7 @@ var octave_number = 0
 var chordNumber = 0
 var config = ConfigFile.new()
 var chordDictionary = Dictionary()
+var emitted = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
