@@ -79,24 +79,8 @@ position = Vector2(728, 392)
 collision_layer = 2
 collision_mask = 2
 
-[node name="PointLight2D3" type="PointLight2D" parent="."]
-position = Vector2(545, 327)
-scale = Vector2(10, 10)
-shadow_enabled = true
-shadow_color = Color(0, 0, 0, 0.831373)
-shadow_filter_smooth = 4.5
-texture = SubResource("GradientTexture2D_3oyf1")
-
 [node name="PlayChar" parent="." instance=ExtResource("3_neebi")]
 position = Vector2(72, 480)
-
-[node name="PointLight2D2" type="PointLight2D" parent="PlayChar"]
-position = Vector2(1.52588e-05, 0)
-scale = Vector2(10, 10)
-shadow_enabled = true
-shadow_color = Color(0, 0, 0, 0.831373)
-shadow_filter_smooth = 4.5
-texture = SubResource("GradientTexture2D_3oyf1")
 
 [node name="Block6" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(3005, 480)
@@ -175,3 +159,101 @@ position = Vector2(2053, 568)
 
 [node name="Ground3" parent="Ground" instance=ExtResource("2_jqf15")]
 position = Vector2(3541, 568)
+
+[node name="Lights" type="Node" parent="."]
+
+[node name="PointLight2D3" type="PointLight2D" parent="Lights"]
+position = Vector2(545, 327)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D4" type="PointLight2D" parent="Lights"]
+position = Vector2(970, 327)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D5" type="PointLight2D" parent="Lights"]
+position = Vector2(1325, 350)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D12" type="PointLight2D" parent="Lights"]
+position = Vector2(1457, 618)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D13" type="PointLight2D" parent="Lights"]
+position = Vector2(1212, 617)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D6" type="PointLight2D" parent="Lights"]
+position = Vector2(1744, 330)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D7" type="PointLight2D" parent="Lights"]
+position = Vector2(2047, 140)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D8" type="PointLight2D" parent="Lights"]
+position = Vector2(2370, 287)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D9" type="PointLight2D" parent="Lights"]
+position = Vector2(2755, 252)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D10" type="PointLight2D" parent="Lights"]
+position = Vector2(3121, 252)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D11" type="PointLight2D" parent="Lights"]
+position = Vector2(3553, 285)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lights"]
+position = Vector2(185, 293)
+scale = Vector2(10, 10)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.831373)
+shadow_filter_smooth = 4.5
+texture = SubResource("GradientTexture2D_3oyf1")
