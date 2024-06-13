@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=10 format=3 uid="uid://bgdsnhwvcdcxj"]
 
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
 [ext_resource type="PackedScene" uid="uid://tp5y3uroj80o" path="res://Scenes/poly_floor.tscn" id="2_urq8l"]
@@ -21,6 +21,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.9, 0.1)
 metadata/_snap_enabled = true
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ys3ky"]
+resource_local_to_scene = true
 
 [node name="level_2" type="Node2D"]
 
@@ -47,8 +50,8 @@ texture_scale = 12.23
 [node name="poly_floor" parent="." instance=ExtResource("2_urq8l")]
 position = Vector2(-296, -272)
 
-[node name="floor_block" parent="poly_floor" index="0"]
-polygon = PackedVector2Array(104, 280, 360, 280, 424, 280, 552, 272, 600, 272, 680, 256, 728, 240, 776, 232, 816, 232, 872, 232, 912, 224, 960, 216, 1016, 192, 1096, 192, 1120, 240, 1128, 336, 1128, 400, 1152, 408, 1168, 408, 1192, 400, 1192, 336, 1200, 272, 1200, 240, 1224, 184, 1288, 168, 1344, 192, 1448, 208, 1576, 216, 1712, 232, 1912, 216, 1984, 192, 2080, 176, 2152, 192, 2208, 208, 2344, 208, 2344, 144, 2344, 24, 2344, -88, 2344, -272, 2440, -272, 2520, -272, 2584, -272, 2608, -280, 2792, -248, 2928, -232, 2944, -152, 2960, -112, 2968, -80, 2952, -40, 2944, -8, 2968, 0, 2976, 16, 2944, 56, 2968, 96, 3000, 120, 3072, 136, 3144, 136, 3208, 112, 3240, 48, 3264, -32, 3272, -136, 3272, -232, 3312, -232, 3424, -216, 3520, -168, 3656, -128, 3800, -56, 3864, -24, 3896, 8, 3896, 64, 3888, 120, 3896, 168, 3896, 168, 3928, 224, 3976, 240, 4048, 232, 4136, 224, 4200, 192, 4328, 176, 4392, 152, 4400, 112, 4408, 72, 4408, 32, 4432, 0, 4496, -8, 4640, 0, 4744, 0, 4920, -8, 5048, -8, 5192, -8, 5296, -8, 5504, -8, 5592, 48, 5752, 0, 5816, 0, 5896, 0, 5976, 0, 6072, 0, 6120, 0, 6120, -48, 6120, -120, 6104, -368, 6104, -560, 6376, -560, 6384, 464, 6384, 832, 5416, 832, 4376, 832, 3376, 832, 2248, 832, 1240, 824, 56, 824, -536, 816, -536, 520, -536, 72, -536, -312, -536, -560, 104, -560, 104, -440, 112, -240, -144, -216, -232, -104, -264, 16, -248, 96, -224, 192, -248, 240, -224, 288, -112, 312)
+[node name="LightOccluder2D" parent="poly_floor" index="1"]
+occluder = SubResource("OccluderPolygon2D_ys3ky")
 
 [node name="Elevator" parent="." instance=ExtResource("4_57k8q")]
 position = Vector2(2016, -80)
