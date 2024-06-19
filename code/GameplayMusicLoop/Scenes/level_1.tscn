@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://rtw0tp1if0ah"]
+[gd_scene load_steps=17 format=3 uid="uid://rtw0tp1if0ah"]
 
 [ext_resource type="PackedScene" uid="uid://c53ql2wlrkyvg" path="res://Scenes/Water.tscn" id="1_lwnu0"]
 [ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_wl1lu"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://Scenes/Camera.gd" id="6_ct8di"]
 [ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Elevator.tscn" id="9_ucgqk"]
 [ext_resource type="PackedScene" uid="uid://jsmkyivml4oj" path="res://Scenes/DeathPlane.tscn" id="10_hkq72"]
+[ext_resource type="PackedScene" uid="uid://dedfouj0na3y0" path="res://Scenes/LevelEnd.tscn" id="11_lnt6c"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2oyr1"]
 
@@ -204,7 +205,7 @@ shadow_filter_smooth = 4.5
 texture = SubResource("GradientTexture2D_3oyf1")
 
 [node name="PointLight2D6" type="PointLight2D" parent="Lights"]
-position = Vector2(1744, 330)
+position = Vector2(1780, 330)
 scale = Vector2(10, 10)
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.831373)
@@ -262,3 +263,6 @@ texture = SubResource("GradientTexture2D_3oyf1")
 [node name="DeathPlane" parent="." instance=ExtResource("10_hkq72")]
 position = Vector2(2798, 584)
 scale = Vector2(8.32002, 1)
+
+[node name="LevelEnd" parent="." instance=ExtResource("11_lnt6c")]
+position = Vector2(3394, 291)
