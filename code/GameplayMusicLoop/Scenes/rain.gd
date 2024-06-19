@@ -7,5 +7,5 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if(MidiAnalyzer.get_played_melody() == "Rain-Melody"):
+	if(MidiAnalyzer.get_played_melody() == "Rain-Melody" || Input.is_key_pressed(KEY_R)):
 		emitting = true

@@ -13,5 +13,5 @@ func _physics_process(delta):
 	if DoorChord == true:
 		velocity.y = -SPEED
 		
-	if(MidiAnalyzer.get_played_chord() == "Door-Chord"):
+	if(MidiAnalyzer.get_played_chord() == "Door-Chord" || Input.is_key_pressed(KEY_D)):
 		DoorChord = true

@@ -19,11 +19,12 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_gy6ar")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.9, 0.1)
+fill_to = Vector2(0.8, 0.1)
 metadata/_snap_enabled = true
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ys3ky"]
 resource_local_to_scene = true
+polygon = PackedVector2Array(-160, 304, -192, 884, 1546, 927, 1556, 308, 1297, 306, 1013, 359, 704, 346, 446, 291, 115, 289)
 
 [node name="level_2" type="Node2D"]
 
@@ -49,6 +50,9 @@ texture_scale = 12.23
 
 [node name="poly_floor" parent="." instance=ExtResource("2_urq8l")]
 position = Vector2(-296, -272)
+
+[node name="floor_block" parent="poly_floor" index="0"]
+polygon = PackedVector2Array(-160, 304, 116, 289, 446, 291, 703, 346, 1012, 359, 1297, 306, 1556, 308, 1546, 927, -192, 884)
 
 [node name="LightOccluder2D" parent="poly_floor" index="1"]
 occluder = SubResource("OccluderPolygon2D_ys3ky")

@@ -13,7 +13,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if(MidiAnalyzer.get_played_melody() == "Elevator-Melody"  && !movingUp && !atTop && !movingDown && !moving):
+	if((MidiAnalyzer.get_played_melody() == "Elevator-Melody" || Input.is_key_pressed(KEY_E))  && !movingUp && !atTop && !movingDown && !moving):
 		atBottom = true
 		moving = true
 	if(moving && movingUp && self.position.y > 288):
