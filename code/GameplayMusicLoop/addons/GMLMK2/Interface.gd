@@ -16,9 +16,10 @@ var is_addingMelody = false
 var is_mapping = false
 
 var is_deleting = false
-var button_to_delete = null
-var section_to_delete = ""
-var key_to_delete = ""
+var is_remapping = false
+var button_to_change = null
+var section_to_change = ""
+var key_to_change = ""
 
 var event_to_remap = Array()
 var remapping_button = null
@@ -26,20 +27,14 @@ var config = ConfigFile.new()
 
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	config.load("res://addons/GMLMK2/Config.cfg")
 	visible = false
 	_add_event_to_list()
 	_create_event_list()
-	
 
 func _enter_tree():
 	pass
-
-#weird bug appears when trying to add a remap button on my laptop: the button gets added after 
-#the "new chord" button, the "new melody" button however does not get added. instead a "new event" 
-#button is added between remap and delete. -> seems to be win 11 related
 
 func _add_event_to_list():
 	for item in event_list.get_children():
@@ -49,25 +44,25 @@ func _add_event_to_list():
 	event_list.add_child(system_buttons)
 	
 	var addChord_button = button_add_scene.instantiate()
+	var addMelody_button = button_add_scene.instantiate()
+	var remap_button = button_add_scene.instantiate()
+	var delete_button = button_add_scene.instantiate()
+	
 	addChord_button.find_child("Label").text = "Add New Chord"
 	system_buttons.add_child(addChord_button)
 	addChord_button.pressed.connect(_on_newChord_button_pressed.bind())
 	
-	var addMelody_button = button_add_scene.instantiate()
 	addMelody_button.find_child("Label").text = "Add New Melody"
 	system_buttons.add_child(addMelody_button)
 	addMelody_button.pressed.connect(_on_newMelody_button_pressed.bind())
 	
-	#var remap_button = button_add_scene.instantiate()
-	#addMelody_button.find_child("Label").text = "Remap"
-	#system_buttons.add_child(remap_button)
-	#addMelody_button.pressed.connect(_on_remap_button_pressed.bind())
+	remap_button.find_child("Label").text = "Remap"
+	system_buttons.add_child(remap_button)
+	remap_button.pressed.connect(_on_remap_button_pressed.bind(remap_button, delete_button))
 	
-	var delete_button = button_add_scene.instantiate()
-	delete_button.find_child("Label").text = "Delete Selected"
+	delete_button.find_child("Label").text = "Delete"
 	system_buttons.add_child(delete_button)
-	delete_button.pressed.connect(_on_delete_button_pressed.bind())
-	
+	delete_button.pressed.connect(_on_delete_button_pressed.bind(remap_button, delete_button))
 
 func _create_event_list():
 	config.load("res://addons/GMLMK2/Config.cfg")
@@ -85,29 +80,26 @@ func _create_event_list():
 			var action_label = button.find_child("LabelEvent")
 			var input_label = button.find_child("LabelInput")
 			var changeable = false
+			var notes = Array()
 			
 			action_label.text = key
 			
 			for note in config.get_value(section, key):
 				input_label.text = input_label.text + "|" + note
+				notes.append(note)
 			input_label.text = input_label.text + "|"
 			
 			event_list.add_child(button)
 			
-			button.pressed.connect(_select_button_to_delete.bind(button, section, key))
+			button.pressed.connect(_select_button_to_change.bind(button, section, key, notes))
 	
 	var category = section_label.instantiate()
 	category.text = "Recently Added"
 	event_list.add_child(category)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
-
-
 func _on_newChord_button_pressed():
 	
-	if is_addingChord != true:
+	if !is_addingChord:
 		is_addingChord = true
 		var button = input_button_scene.instantiate()
 		var event_label = button.find_child("LabelEvent")
@@ -124,11 +116,10 @@ func _on_newChord_button_pressed():
 	
 	else:
 		is_addingChord = false
-		
-	
+
 func _on_newMelody_button_pressed():
 	
-	if is_addingMelody != true:
+	if !is_addingMelody:
 		is_addingMelody = true
 		var button = input_button_scene.instantiate()
 		var event_label = button.find_child("LabelEvent")
@@ -145,55 +136,90 @@ func _on_newMelody_button_pressed():
 	
 	else:
 		is_addingMelody = false
-		
-func _on_remap_button_pressed():
-	pass
 
-
-func _on_delete_button_pressed():
-	if is_deleting:
-		button_to_delete.queue_free()
-		config.erase_section_key(section_to_delete, key_to_delete)
-		
-		config.save("res://addons/GMLMK2/Config.cfg")
-		config.load("res://addons/GMLMK2/Config.cfg")
-		
+func _on_remap_button_pressed(remap_button, delete_button):
+	if !is_remapping:
+		is_remapping = true
+		remap_button.find_child("Label").add_theme_color_override("font_color", Color.ORANGE)
 		is_deleting = false
-		button_to_delete = null
-		section_to_delete = ""
-		key_to_delete = ""
-
-#this function lets you select a Chord/Meldody button, by changing the "editable" attribute of the
-#label. furthermore, it erases the old key in the config and creates a new one. 
-#it also prevents multiselect, by changing the attribute back, if another button is pressed.
-func _select_button_to_delete(button, section, key):
+		delete_button.find_child("Label").remove_theme_color_override("font_color")
+		for item in event_list.get_children():
+			item.find_child("LabelEvent").editable = false
 	
-	if !button.find_child("LabelEvent").editable:
-		button.find_child("LabelEvent").editable = true
-		if is_deleting:
-			button_to_delete.find_child("LabelEvent").editable = false
-		is_deleting = true
-		button_to_delete = button
-		section_to_delete = section
-		key_to_delete = key
 	else:
-		button.find_child("LabelEvent").editable = false
-		var key_value = config.get_value(section_to_delete, key_to_delete)
-		config.set_value(section_to_delete, button.find_child("LabelEvent").text, key_value)
-		config.erase_section_key(section_to_delete, key_to_delete)
+		is_remapping = false
+		remap_button.find_child("Label").remove_theme_color_override("font_color")
+		button_to_change = null
+		section_to_change = ""
+		key_to_change = ""
 		
+	event_to_remap = Array()
+
+func _on_delete_button_pressed(remap_button, delete_button):
+	if !is_deleting:
+		is_deleting = true
+		delete_button.find_child("Label").add_theme_color_override("font_color", Color.CRIMSON)
+		is_remapping = false
+		remap_button.find_child("Label").remove_theme_color_override("font_color")
+		for item in event_list.get_children():
+			item.find_child("LabelEvent").editable = false
+	else: 
 		config.save("res://addons/GMLMK2/Config.cfg")
 		config.load("res://addons/GMLMK2/Config.cfg")
 		
 		is_deleting = false
-		button_to_delete = null
-		section_to_delete = ""
-		key_to_delete = ""
+		delete_button.find_child("Label").remove_theme_color_override("font_color")
+		button_to_change = null
+		section_to_change = ""
+		key_to_change = ""
 
+func _select_button_to_change(button, section, key, notes):
+	
+	var label_event = button.find_child("LabelEvent").text
+	var label_input = "|"
+	var counter = 0
+	
+	
+	if is_deleting:
+		button.queue_free()
+		config.erase_section_key(section, key)
+		
+	elif !button.find_child("LabelEvent").editable && is_remapping:
+		button.find_child("LabelEvent").editable = true
+		button.find_child("LabelInput").text = "Play notes to bind..."
+		
+		event_to_remap = Array()
+		button_to_change = button
+		section_to_change = section
+		key_to_change = key
+		
+	elif !label_event.is_empty() && !label_event.contains("Change name") && is_remapping:
+		button.find_child("LabelEvent").editable = false
+		
+		config.set_value(section, label_event, event_to_remap)
+		config.erase_section_key(section, key)
+		
+		for item in event_to_remap:
+			label_input = label_input + event_to_remap[counter] + "|"
+			counter = counter + 1 
+		
+		button.find_child("LabelInput").text = label_input
+		event_to_remap = Array()
+		
+		
+		config.save("res://addons/GMLMK2/Config.cfg")
+		config.load("res://addons/GMLMK2/Config.cfg")
+		
+	elif label_event.is_empty():
+			button.find_child("LabelEvent").text = "Change name"
 
 func _on_input_button_pressed (button, notes, section):
 	button.find_child("LabelEvent").editable = false
-	if !is_mapping:
+	
+	if is_deleting:
+		button.queue_free()
+		
+	elif !is_mapping:
 		is_mapping = true
 		remapping_button = button
 		
@@ -215,15 +241,12 @@ func _on_input_button_pressed (button, notes, section):
 		config.save("res://addons/GMLMK2/Config.cfg")
 		config.load("res://addons/GMLMK2/Config.cfg")
 
-
 func _on_midi_analyzer_note_pressed(note_name):
-	if is_mapping:
+	if is_mapping != is_remapping:
 			event_to_remap.append(note_name)
-
 
 func _on_midi_analyzer_chord_detected(chordName):
 	chord_detected.emit(chordName)
-
 
 func _on_midi_analyzer_melody_complete(melodyName):
 	melody_complete.emit(melodyName)

@@ -1,0 +1,19 @@
+[Plugin]
+
+[[Interface]]
+
+Remap Button:
+When pressed, the plugin is put into "remapmode". In this state it is possible to select any of the 
+buttons in the melodies/chords sections to change their title or assigned inputs.
+
+When a event button is clicked once in remapmode, the LabelEvent becomes editable. Also the midi_analyzer
+gets "activated" so any registered inputs are recorded into the event_to_remap array.
+
+To save the changes made click the button again. If the Event Label does not have a text, it will be set
+to "Change name" and the user will have to click the button again after changing the text to save the 
+changes.
+
+Delete Button:
+When pressed, the plugin is put into "deltemode". In this state any button of the melodies/chords sections
+will be deleted when clicked. The changes are not immediatly saved, instead the user will either perform 
+any other action, that overrides the config file, or press the delete button again to leave deletemode.
