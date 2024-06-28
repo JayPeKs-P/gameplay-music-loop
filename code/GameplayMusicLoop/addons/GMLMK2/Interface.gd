@@ -184,7 +184,7 @@ func _select_button_to_change(button, section, key, notes):
 		button.queue_free()
 		config.erase_section_key(section, key)
 		
-	elif !button.find_child("LabelEvent").editable && is_remapping:
+	elif is_remapping && button_to_change == null:
 		button.find_child("LabelEvent").editable = true
 		button.find_child("LabelInput").text = "Play notes to bind..."
 		
@@ -193,25 +193,31 @@ func _select_button_to_change(button, section, key, notes):
 		section_to_change = section
 		key_to_change = key
 		
-	elif !label_event.is_empty() && !label_event.contains("Change name") && is_remapping:
+	elif !label_event.is_empty() && !label_event.contains("Change name") && button_to_change == button:
 		button.find_child("LabelEvent").editable = false
 		
-		config.set_value(section, label_event, event_to_remap)
 		config.erase_section_key(section, key)
 		
 		for item in event_to_remap:
 			label_input = label_input + event_to_remap[counter] + "|"
 			counter = counter + 1 
 		
+		config.set_value(section, label_event, event_to_remap)
+		
+		
 		button.find_child("LabelInput").text = label_input
 		event_to_remap = Array()
-		
+		button_to_change = null
+		section_to_change = ""
+		key_to_change = ""
 		
 		config.save("res://addons/GMLMK2/Config.cfg")
 		config.load("res://addons/GMLMK2/Config.cfg")
 		
 	elif label_event.is_empty():
 			button.find_child("LabelEvent").text = "Change name"
+	else:
+		event_to_remap = Array()
 
 func _on_input_button_pressed (button, notes, section):
 	button.find_child("LabelEvent").editable = false
