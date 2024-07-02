@@ -1,7 +1,8 @@
-[gd_scene load_steps=17 format=3 uid="uid://rtw0tp1if0ah"]
+[gd_scene load_steps=18 format=3 uid="uid://rtw0tp1if0ah"]
 
 [ext_resource type="PackedScene" uid="uid://c53ql2wlrkyvg" path="res://Scenes/Water.tscn" id="1_lwnu0"]
 [ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_wl1lu"]
+[ext_resource type="PackedScene" uid="uid://cauwxmou1ssja" path="res://Scenes/GUI/Pause Menu.tscn" id="2_1hqje"]
 [ext_resource type="PackedScene" uid="uid://bv5b4e6chcqb2" path="res://Scenes/Ground.tscn" id="2_jqf15"]
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="3_neebi"]
 [ext_resource type="PackedScene" uid="uid://dkodv6yb7hqf" path="res://Scenes/Platform.tscn" id="4_wdxg0"]
@@ -266,3 +267,7 @@ scale = Vector2(8.32002, 1)
 
 [node name="LevelEnd" parent="." instance=ExtResource("11_lnt6c")]
 position = Vector2(3394, 291)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Pause Menu" parent="CanvasLayer" instance=ExtResource("2_1hqje")]

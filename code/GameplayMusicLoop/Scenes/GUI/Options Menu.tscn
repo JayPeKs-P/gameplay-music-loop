@@ -68,7 +68,6 @@ layout_mode = 2
 text = "Fullscreen"
 
 [node name="Controls" type="TabBar" parent="TabContainer"]
-visible = false
 layout_mode = 2
 script = ExtResource("1_8cfx6")
 

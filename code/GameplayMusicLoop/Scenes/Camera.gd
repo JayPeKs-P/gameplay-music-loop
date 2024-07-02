@@ -8,7 +8,7 @@ func _ready():
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 		if($"../PlayChar".position.y >= 324):
 			self.position.y = 324
 		else:

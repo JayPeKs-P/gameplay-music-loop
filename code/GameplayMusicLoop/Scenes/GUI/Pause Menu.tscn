@@ -1,9 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://cauwxmou1ssja"]
+[gd_scene load_steps=3 format=3 uid="uid://cauwxmou1ssja"]
 
 [ext_resource type="Script" path="res://Scenes/GUI/Pause Menu.gd" id="1_xjjof"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_6dhun"]
+font_size = 23
+
 [node name="Pause Menu" type="Control"]
-process_mode = 2
+process_mode = 3
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -18,10 +21,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -291.0
-offset_top = -367.0
-offset_right = -291.0
-offset_bottom = -367.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -30,14 +29,19 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
+[node name="Game Paused" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Game Paused"
+label_settings = SubResource("LabelSettings_6dhun")
+horizontal_alignment = 1
+
 [node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Continue"
+text = "Resume"
 
 [node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Back to Main Menu
-"
+text = "Quit to Main Menu"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

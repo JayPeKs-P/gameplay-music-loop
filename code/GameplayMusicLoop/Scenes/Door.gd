@@ -8,7 +8,7 @@ var y
 func _ready():
 	y = position.y
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	move_and_slide()
 	if DoorChord == true:
 		velocity.y = -SPEED
