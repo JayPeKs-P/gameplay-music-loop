@@ -1,5 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=11 format=3 uid="uid://bgdsnhwvcdcxj"]
 
+[ext_resource type="PackedScene" uid="uid://cauwxmou1ssja" path="res://Scenes/GUI/Pause Menu.tscn" id="1_57xxx"]
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
 [ext_resource type="PackedScene" uid="uid://tp5y3uroj80o" path="res://Scenes/poly_floor.tscn" id="2_urq8l"]
 [ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Elevator.tscn" id="4_57k8q"]
@@ -28,6 +29,10 @@ polygon = PackedVector2Array(-160, 304, -192, 884, 1546, 927, 1556, 308, 1297, 3
 
 [node name="level_2" type="Node2D"]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Pause Menu" parent="CanvasLayer" instance=ExtResource("1_57xxx")]
+
 [node name="Background" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_fdftf")
 position = Vector2(4640, -464)
@@ -35,7 +40,6 @@ scale = Vector2(173.125, 50.9219)
 texture = SubResource("GradientTexture2D_er5gr")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="PlayChar" parent="." instance=ExtResource("1_sjsb3")]

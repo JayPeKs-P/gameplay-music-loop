@@ -1,11 +1,11 @@
-extends TabBar
+extends Control
 
 @onready var input_button_scene = preload("res://Scenes/GUI/Resources/input_button_ingame.tscn")
 @onready var button_add_scene = preload("res://Scenes/GUI/Resources/add_new_button_ingame.tscn")
 @onready var section_label = preload("res://Scenes/GUI/Resources/section_names_ingame.tscn")
 @onready var system_section = preload("res://Scenes/GUI/Resources/system_button_divider_ingame.tscn")
 @onready var event_list = $PanelContainerM/MarginContainerM/VBoxContainerM/ScrollContainerM/EventList
-@onready var err = config.load("res://addons/GMLMK2/Config.cfg")
+@onready var full_screen_button = $PanelContainerM/MarginContainerM/VBoxContainerM/Fullscreen
 
 
 var is_remapping = false
@@ -15,39 +15,30 @@ var key_to_change = ""
 
 var event_to_remap = Array()
 var remapping_button = null
-var config = ConfigFile.new()
 
+var config = ConfigFile.new()
+var SETTINGS_FILE_PATH = "res://Scenes/GUI/Resources/game_settings.cfg"
 
 func _ready():
-	config.load("res://addons/GMLMK2/Config.cfg")
-	visible = false
+	config.load(SETTINGS_FILE_PATH)
+	if config.get_value("Display", "Fullscreen"):
+		full_screen_button.set_pressed_no_signal(true)
 	_create_event_list()
-	_add_event_to_list()
 	
 
-func _add_event_to_list():
-	
-	var system_buttons = system_section.instantiate()
-	event_list.add_child(system_buttons)
-
-	var save_button = button_add_scene.instantiate()
-	save_button.find_child("Label").text = "Save"
-	system_buttons.add_child(save_button)
-	save_button.pressed.connect(_on_save_button_pressed.bind())
 
 func _create_event_list():
 	for item in event_list.get_children():
 		item.queue_free()
 	
-	config.load("res://addons/GMLMK2/Config.cfg")
-	
-	if err != OK:
-		config.save("res://addons/GMLMK2/Saved_Data/Config.cfg")
+	config.load(SETTINGS_FILE_PATH)
 	
 	for section in config.get_sections():
 		var category = section_label.instantiate()
 		category.text = section
 		event_list.add_child(category)
+		if section == "Display":
+			continue
 		
 		for key in config.get_section_keys(section):
 			var button = input_button_scene.instantiate()
@@ -98,8 +89,9 @@ func _select_button_to_change(button, section, key, notes):
 		key_to_change = ""
 
 func _on_save_button_pressed():
-	config.save("res://addons/GMLMK2/Config.cfg")
-	config.load("res://addons/GMLMK2/Config.cfg")
+	config.save(SETTINGS_FILE_PATH)
+	config.load(SETTINGS_FILE_PATH)
+	get_tree().change_scene_to_file("res://Scenes/GUI/Main Menu.tscn")
 
 #func _on_midi_analyzer_note_pressed(note_name):
 #	if is_remapping:
@@ -110,3 +102,12 @@ func _on_save_button_pressed():
 
 #func _on_midi_analyzer_melody_complete(melodyName):
 #	melody_complete.emit(melodyName)
+
+
+func _on_fullscreen_toggled(button_pressed):
+	if button_pressed:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		config.set_value("Display", "Fullscreen", true)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		config.set_value("Display", "Fullscreen", false)

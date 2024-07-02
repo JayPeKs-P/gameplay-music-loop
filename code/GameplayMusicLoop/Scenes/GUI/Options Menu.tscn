@@ -1,7 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://nv25qcmbvxy7"]
+[gd_scene load_steps=5 format=3 uid="uid://3a6oyyfeu2lq"]
 
-[ext_resource type="Script" path="res://Scenes/GUI/Controls.gd" id="1_8cfx6"]
+[ext_resource type="Script" path="res://Scenes/GUI/Options Menu.gd" id="1_wr6ea"]
 [ext_resource type="PackedScene" uid="uid://50jmcjpet1oc" path="res://addons/GMLMK2/MidiAnalyzer/midi_analyzer.tscn" id="2_lol4j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6nugr"]
+font_size = 23
+
+[sub_resource type="LabelSettings" id="LabelSettings_x7j1f"]
+font_size = 23
 
 [node name="Options Menu" type="Control"]
 layout_mode = 3
@@ -10,68 +16,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_wr6ea")
 
-[node name="TabContainer" type="TabContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-tab_alignment = 1
-
-[node name="Display Options" type="TabBar" parent="TabContainer"]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="TabContainer/Display Options"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Display Options/PanelContainer"]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Display Options/PanelContainer/MarginContainer"]
-layout_mode = 2
-
-[node name="Button" type="OptionButton" parent="TabContainer/Display Options/PanelContainer/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-theme_override_constants/h_separation = 10
-theme_override_constants/arrow_margin = 10
-theme_override_constants/outline_size = 10
-theme_override_constants/modulate_arrow = 10
-alignment = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Display Options/PanelContainer/MarginContainer/VBoxContainer/Button"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 26.0
-grow_horizontal = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Display Options/PanelContainer/MarginContainer/VBoxContainer/Button/MarginContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="TabContainer/Display Options/PanelContainer/MarginContainer/VBoxContainer/Button/MarginContainer/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 0
-mouse_filter = 1
-text = "Resolution
-"
-
-[node name="FullscreenCHeck" type="CheckBox" parent="TabContainer/Display Options/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-text = "Fullscreen"
-
-[node name="Controls" type="TabBar" parent="TabContainer"]
-layout_mode = 2
-script = ExtResource("1_8cfx6")
-
-[node name="PanelContainerM" type="PanelContainer" parent="TabContainer/Controls"]
+[node name="PanelContainerM" type="PanelContainer" parent="."]
 layout_mode = 2
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -79,22 +26,46 @@ offset_top = 2.0
 offset_right = -2.0
 offset_bottom = -62.0
 
-[node name="MarginContainerM" type="MarginContainer" parent="TabContainer/Controls/PanelContainerM"]
+[node name="MarginContainerM" type="MarginContainer" parent="PanelContainerM"]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainerM" type="VBoxContainer" parent="TabContainer/Controls/PanelContainerM/MarginContainerM"]
+[node name="VBoxContainerM" type="VBoxContainer" parent="PanelContainerM/MarginContainerM"]
 layout_mode = 2
 
-[node name="ScrollContainerM" type="ScrollContainer" parent="TabContainer/Controls/PanelContainerM/MarginContainerM/VBoxContainerM"]
+[node name="VisualOptions" type="Label" parent="PanelContainerM/MarginContainerM/VBoxContainerM"]
+layout_mode = 2
+text = "Visual Options
+"
+label_settings = SubResource("LabelSettings_6nugr")
+
+[node name="Fullscreen" type="CheckBox" parent="PanelContainerM/MarginContainerM/VBoxContainerM"]
+layout_mode = 2
+text = "Fullscreen Mode"
+
+[node name="mControl" type="Label" parent="PanelContainerM/MarginContainerM/VBoxContainerM"]
+layout_mode = 2
+text = "Music Controls"
+label_settings = SubResource("LabelSettings_x7j1f")
+
+[node name="ScrollContainerM" type="ScrollContainer" parent="PanelContainerM/MarginContainerM/VBoxContainerM"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="EventList" type="VBoxContainer" parent="TabContainer/Controls/PanelContainerM/MarginContainerM/VBoxContainerM/ScrollContainerM"]
+[node name="EventList" type="VBoxContainer" parent="PanelContainerM/MarginContainerM/VBoxContainerM/ScrollContainerM"]
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="SaveButton" type="Button" parent="PanelContainerM/MarginContainerM/VBoxContainerM"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Save and Back to Main Menu
+"
+
 [node name="MidiAnalyzer" parent="." instance=ExtResource("2_lol4j")]
+
+[connection signal="toggled" from="PanelContainerM/MarginContainerM/VBoxContainerM/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="pressed" from="PanelContainerM/MarginContainerM/VBoxContainerM/SaveButton" to="." method="_on_save_button_pressed"]
