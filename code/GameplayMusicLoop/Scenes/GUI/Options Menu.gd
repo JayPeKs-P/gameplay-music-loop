@@ -34,11 +34,12 @@ func _create_event_list():
 	config.load(SETTINGS_FILE_PATH)
 	
 	for section in config.get_sections():
+		if section == "Display":
+			continue
 		var category = section_label.instantiate()
 		category.text = section
 		event_list.add_child(category)
-		if section == "Display":
-			continue
+
 		
 		for key in config.get_section_keys(section):
 			var button = input_button_scene.instantiate()
