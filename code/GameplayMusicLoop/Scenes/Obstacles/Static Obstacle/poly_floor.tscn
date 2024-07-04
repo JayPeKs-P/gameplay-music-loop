@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://tp5y3uroj80o"]
 
-[ext_resource type="Script" path="res://poly_floor.gd" id="1_mayhv"]
+[ext_resource type="Script" path="res://Scenes/Obstacles/Static Obstacle/poly_floor.gd" id="1_mayhv"]
 [ext_resource type="Texture2D" uid="uid://oxkbwlu268dr" path="res://Scenes/Textures/placeholder_texture.png" id="2_ghjpx"]
-[ext_resource type="Script" path="res://Scenes/LightOccluder2D.gd" id="3_0tiaf"]
+[ext_resource type="Script" path="res://Scenes/Obstacles/Static Obstacle/poly_floor_occ.gd" id="3_0tiaf"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_3ytg7"]
 resource_local_to_scene = true

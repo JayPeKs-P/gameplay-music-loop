@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c53ql2wlrkyvg"]
 
-[ext_resource type="Script" path="res://Scenes/water.gd" id="1_df1gj"]
-[ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Block.tscn" id="1_hbpum"]
+[ext_resource type="Script" path="res://Scenes/Obstacles/Music Interact/water.gd" id="1_df1gj"]
+[ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Obstacles/Static Obstacle/Block.tscn" id="1_hbpum"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fskuj"]
 polygon = PackedVector2Array(-7.79858, 7.99127, 7.93576, 7.99127, 7.93537, -7.99124, -7.79897, -7.99123)
