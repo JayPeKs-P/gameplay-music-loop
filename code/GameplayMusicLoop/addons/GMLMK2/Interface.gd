@@ -11,18 +11,14 @@ extends Control
 signal chord_detected(chordName)
 signal melody_complete(melodyNumber)
 
-var is_addingChord = false
-var is_addingMelody = false
-var is_mapping = false
 
 var is_deleting = false
-var is_remapping = false
+var is_recording = false
 var button_to_change = null
 var section_to_change = ""
 var key_to_change = ""
 
-var event_to_remap = Array()
-var remapping_button = null
+var list_of_notes = Array()
 var config = ConfigFile.new()
 
 
@@ -45,24 +41,24 @@ func _add_event_to_list():
 	
 	var addChord_button = button_add_scene.instantiate()
 	var addMelody_button = button_add_scene.instantiate()
-	var remap_button = button_add_scene.instantiate()
+	var record_button = button_add_scene.instantiate()
 	var delete_button = button_add_scene.instantiate()
 	
-	addChord_button.find_child("Label").text = "Add New Chord"
+	addChord_button.find_child("Label").text = "Add Chord"
 	system_buttons.add_child(addChord_button)
 	addChord_button.pressed.connect(_on_newChord_button_pressed.bind())
 	
-	addMelody_button.find_child("Label").text = "Add New Melody"
+	addMelody_button.find_child("Label").text = "Add Melody"
 	system_buttons.add_child(addMelody_button)
 	addMelody_button.pressed.connect(_on_newMelody_button_pressed.bind())
 	
-	remap_button.find_child("Label").text = "Remap"
-	system_buttons.add_child(remap_button)
-	remap_button.pressed.connect(_on_remap_button_pressed.bind(remap_button, delete_button))
+	record_button.find_child("Label").text = "Record"
+	system_buttons.add_child(record_button)
+	record_button.pressed.connect(_on_record_button_pressed.bind(record_button, delete_button))
 	
 	delete_button.find_child("Label").text = "Delete"
 	system_buttons.add_child(delete_button)
-	delete_button.pressed.connect(_on_delete_button_pressed.bind(remap_button, delete_button))
+	delete_button.pressed.connect(_on_delete_button_pressed.bind(record_button, delete_button))
 
 func _create_event_list():
 	config.load("res://addons/GMLMK2/Config.cfg")
@@ -79,7 +75,6 @@ func _create_event_list():
 			var button = input_button_scene.instantiate()
 			var action_label = button.find_child("LabelEvent")
 			var input_label = button.find_child("LabelInput")
-			var changeable = false
 			var notes = Array()
 			
 			action_label.text = key
@@ -98,69 +93,71 @@ func _create_event_list():
 	event_list.add_child(category)
 
 func _on_newChord_button_pressed():
-	
-	if !is_addingChord:
-		is_addingChord = true
 		var button = input_button_scene.instantiate()
 		var event_label = button.find_child("LabelEvent")
 		var input_label = button.find_child("LabelInput")
-		event_label.text = "New Event"
+		event_label.text = "New Chord"
 		event_label.editable = true
-		input_label.text = ""
+		if is_recording: input_label.text = "Click Me"
+		else: input_label.text = "Press Record"
 		
 		var section = "Chords"
 		var chord = Array()
 		
 		event_list.add_child(button)
-		button.pressed.connect(_on_input_button_pressed.bind(button, chord, section))
-	
-	else:
-		is_addingChord = false
+		button.pressed.connect(_select_button_to_change.bind(button, section,event_label.text, chord))
+
 
 func _on_newMelody_button_pressed():
-	
-	if !is_addingMelody:
-		is_addingMelody = true
 		var button = input_button_scene.instantiate()
 		var event_label = button.find_child("LabelEvent")
 		var input_label = button.find_child("LabelInput")
-		event_label.text = "New Event"
+		event_label.text = "New Melody"
 		event_label.editable = true
-		input_label.text = ""
+		if is_recording: input_label.text = "Click Me"
+		else: input_label.text = "Press Record"
 		
 		var section = "Melodies"
 		var melody = Array()
 		
 		event_list.add_child(button)
-		button.pressed.connect(_on_input_button_pressed.bind(button, melody, section))
-	
-	else:
-		is_addingMelody = false
+		button.pressed.connect(_select_button_to_change.bind(button, section,event_label.text, melody))
 
-func _on_remap_button_pressed(remap_button, delete_button):
-	if !is_remapping:
-		is_remapping = true
-		remap_button.find_child("Label").add_theme_color_override("font_color", Color.ORANGE)
+
+func _on_record_button_pressed(record_button, delete_button):
+	var label_input = null
+	var button = null
+	if !is_recording:
+		is_recording = true
+		record_button.find_child("Label").add_theme_color_override("font_color", Color.ORANGE)
 		is_deleting = false
 		delete_button.find_child("Label").remove_theme_color_override("font_color")
-		for item in event_list.get_children():
-			item.find_child("LabelEvent").editable = false
+		#for item in event_list.get_children():
+			#button = item
+			#button.find_child("LabelEvent").editable = false
+			#label_input = button.find_child("LabelInput")
+			#label_input.text = "Click Me"
 	
 	else:
-		is_remapping = false
-		remap_button.find_child("Label").remove_theme_color_override("font_color")
+		is_recording = false
+		record_button.find_child("Label").remove_theme_color_override("font_color")
 		button_to_change = null
 		section_to_change = ""
 		key_to_change = ""
 		
-	event_to_remap = Array()
+		#for item in event_list.get_children():
+			#item.find_child("LabelEvent").editable = false
+			#label_input = item.find_child("LabelInput")
+			#if label_input.text.contains("Click Me"): label_input.text = "Press Record"
+		
+	list_of_notes = Array()
 
-func _on_delete_button_pressed(remap_button, delete_button):
+func _on_delete_button_pressed(record_button, delete_button):
 	if !is_deleting:
 		is_deleting = true
 		delete_button.find_child("Label").add_theme_color_override("font_color", Color.CRIMSON)
-		is_remapping = false
-		remap_button.find_child("Label").remove_theme_color_override("font_color")
+		is_recording = false
+		record_button.find_child("Label").remove_theme_color_override("font_color")
 		for item in event_list.get_children():
 			item.find_child("LabelEvent").editable = false
 	else: 
@@ -184,11 +181,11 @@ func _select_button_to_change(button, section, key, notes):
 		button.queue_free()
 		config.erase_section_key(section, key)
 		
-	elif is_remapping && button_to_change == null:
+	elif is_recording && button_to_change == null:
 		button.find_child("LabelEvent").editable = true
 		button.find_child("LabelInput").text = "Play notes to bind..."
 		
-		event_to_remap = Array()
+		list_of_notes = Array()
 		button_to_change = button
 		section_to_change = section
 		key_to_change = key
@@ -198,15 +195,15 @@ func _select_button_to_change(button, section, key, notes):
 		
 		config.erase_section_key(section, key)
 		
-		for item in event_to_remap:
-			label_input = label_input + event_to_remap[counter] + "|"
+		for item in list_of_notes:
+			label_input = label_input + list_of_notes[counter] + "|"
 			counter = counter + 1 
 		
-		config.set_value(section, label_event, event_to_remap)
+		config.set_value(section, label_event, list_of_notes)
 		
 		
 		button.find_child("LabelInput").text = label_input
-		event_to_remap = Array()
+		list_of_notes = Array()
 		button_to_change = null
 		section_to_change = ""
 		key_to_change = ""
@@ -217,39 +214,11 @@ func _select_button_to_change(button, section, key, notes):
 	elif label_event.is_empty():
 			button.find_child("LabelEvent").text = "Change name"
 	else:
-		event_to_remap = Array()
-
-func _on_input_button_pressed (button, notes, section):
-	button.find_child("LabelEvent").editable = false
-	
-	if is_deleting:
-		button.queue_free()
-		
-	elif !is_mapping:
-		is_mapping = true
-		remapping_button = button
-		
-		button.find_child("LabelInput").text = "Play notes to bind..."
-	else: 
-		is_mapping = false
-		
-		var description = ""
-		var counter = 0
-		for item in event_to_remap:
-			description = description + "|" + event_to_remap[counter]
-			notes.append(event_to_remap[counter])
-			counter = counter + 1
-		description = description + "|"
-		config.set_value(section, button.find_child("LabelEvent").text, notes)
-		
-		button.find_child("LabelInput").text = description
-		event_to_remap = Array()
-		config.save("res://addons/GMLMK2/Config.cfg")
-		config.load("res://addons/GMLMK2/Config.cfg")
+		list_of_notes = Array()
 
 func _on_midi_analyzer_note_pressed(note_name):
-	if is_mapping != is_remapping:
-			event_to_remap.append(note_name)
+	if is_recording:
+			list_of_notes.append(note_name)
 
 func _on_midi_analyzer_chord_detected(chordName):
 	chord_detected.emit(chordName)
