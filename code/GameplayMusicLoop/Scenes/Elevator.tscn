@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bmahmpp8xr435"]
 
-[ext_resource type="PackedScene" uid="uid://dkodv6yb7hqf" path="res://Scenes/Platform.tscn" id="1_ld7xi"]
+[ext_resource type="PackedScene" uid="uid://dkodv6yb7hqf" path="res://Scenes/Obstacles/Music Interact/Platform.tscn" id="1_ld7xi"]
 [ext_resource type="Script" path="res://Scenes/Elevator.gd" id="1_oe4a1"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_r1y4t"]

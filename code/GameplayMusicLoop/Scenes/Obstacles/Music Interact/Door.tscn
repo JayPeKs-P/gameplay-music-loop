@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://btu7pc7apfc3m"]
 
-[ext_resource type="Script" path="res://Scenes/Door.gd" id="1_b7n5j"]
-[ext_resource type="Texture2D" uid="uid://bfryo1bpg8m3k" path="res://Scenes/player_tex_placeholder.png" id="2_4k0jf"]
+[ext_resource type="Script" path="res://Scenes/Obstacles/Music Interact/Door.gd" id="1_b7n5j"]
+[ext_resource type="Texture2D" uid="uid://bfryo1bpg8m3k" path="res://Scenes/Textures/player_tex_placeholder.png" id="2_4k0jf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5783f"]
 size = Vector2(48, 16)

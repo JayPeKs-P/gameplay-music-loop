@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dkodv6yb7hqf"]
 
-[ext_resource type="Script" path="res://Scenes/Platform.gd" id="1_k8eqw"]
-[ext_resource type="Texture2D" uid="uid://bfryo1bpg8m3k" path="res://Scenes/player_tex_placeholder.png" id="2_gbhjn"]
+[ext_resource type="Script" path="res://Scenes/Obstacles/Music Interact/Platform.gd" id="1_k8eqw"]
+[ext_resource type="Texture2D" uid="uid://bfryo1bpg8m3k" path="res://Scenes/Textures/player_tex_placeholder.png" id="2_gbhjn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5783f"]
 size = Vector2(48, 16)
