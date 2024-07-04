@@ -69,3 +69,6 @@ text = "Save and Back to Main Menu
 
 [connection signal="toggled" from="PanelContainerM/MarginContainerM/VBoxContainerM/Fullscreen" to="." method="_on_fullscreen_toggled"]
 [connection signal="pressed" from="PanelContainerM/MarginContainerM/VBoxContainerM/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="chord_detected" from="MidiAnalyzer" to="." method="_on_midi_analyzer_chord_detected"]
+[connection signal="melody_complete" from="MidiAnalyzer" to="." method="_on_midi_analyzer_melody_complete"]
+[connection signal="note_pressed" from="MidiAnalyzer" to="." method="_on_midi_analyzer_note_pressed"]

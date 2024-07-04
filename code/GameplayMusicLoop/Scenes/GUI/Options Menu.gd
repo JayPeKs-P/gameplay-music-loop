@@ -7,6 +7,8 @@ extends Control
 @onready var event_list = $PanelContainerM/MarginContainerM/VBoxContainerM/ScrollContainerM/EventList
 @onready var full_screen_button = $PanelContainerM/MarginContainerM/VBoxContainerM/Fullscreen
 
+signal chord_detected(chordName)
+signal melody_complete(melodyNumber)
 
 var is_remapping = false
 var button_to_change = null
@@ -94,15 +96,15 @@ func _on_save_button_pressed():
 	config.load(SETTINGS_FILE_PATH)
 	get_tree().change_scene_to_file("res://Scenes/GUI/Main Menu.tscn")
 
-#func _on_midi_analyzer_note_pressed(note_name):
-#	if is_remapping:
-#			event_to_remap.append(note_name)
+func _on_midi_analyzer_note_pressed(note_name):
+	if is_remapping:
+			event_to_remap.append(note_name)
 
-#func _on_midi_analyzer_chord_detected(chordName):
-#	chord_detected.emit(chordName)
+func _on_midi_analyzer_chord_detected(chordName):
+	chord_detected.emit(chordName)
 
-#func _on_midi_analyzer_melody_complete(melodyName):
-#	melody_complete.emit(melodyName)
+func _on_midi_analyzer_melody_complete(melodyName):
+	melody_complete.emit(melodyName)
 
 
 func _on_fullscreen_toggled(button_pressed):
