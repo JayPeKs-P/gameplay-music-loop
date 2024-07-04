@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://jsmkyivml4oj"]
 
-[ext_resource type="Script" path="res://Scenes/DeathPlane.gd" id="1_rbp4h"]
+[ext_resource type="Script" path="res://Scenes/Obstacles/Static Obstacle/DeathPlane.gd" id="1_rbp4h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpo7h"]
 size = Vector2(40, 40)

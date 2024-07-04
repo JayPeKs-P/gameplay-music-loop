@@ -15,7 +15,7 @@ func _ready():
 
 
 func _on_play_pressed():
-	get_tree().change_scene_to_file("res://Scenes/level_1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Level_1/level_1.tscn")
 
 
 func _on_options_pressed():

@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=14 format=3 uid="uid://bgdsnhwvcdcxj"]
 
 [ext_resource type="PackedScene" uid="uid://cauwxmou1ssja" path="res://Scenes/GUI/Pause Menu.tscn" id="1_57xxx"]
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
-[ext_resource type="PackedScene" uid="uid://tp5y3uroj80o" path="res://Scenes/poly_floor.tscn" id="2_urq8l"]
-[ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Elevator.tscn" id="4_57k8q"]
+[ext_resource type="PackedScene" uid="uid://tp5y3uroj80o" path="res://Scenes/Obstacles/Static Obstacle/poly_floor.tscn" id="2_urq8l"]
+[ext_resource type="PackedScene" uid="uid://bmahmpp8xr435" path="res://Scenes/Level_1/Elevator.tscn" id="4_57k8q"]
+[ext_resource type="PackedScene" uid="uid://cm5rj67lp7pb8" path="res://Scenes/Obstacles/Music Interact/Mooving_Platform.tscn" id="5_uhor8"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fdftf"]
 
@@ -26,6 +27,18 @@ metadata/_snap_enabled = true
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ys3ky"]
 resource_local_to_scene = true
 polygon = PackedVector2Array(-160, 304, -192, 884, 1546, 927, 1556, 308, 1297, 306, 1013, 359, 704, 346, 446, 291, 115, 289)
+
+[sub_resource type="Curve2D" id="Curve2D_iy415"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -160, 0, 0, 0, 0, 0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_8333d"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 232, 0, 0, 0, 0, 0, 232, -168, 0, 0, 0, 0, 0, -168, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
 
 [node name="level_2" type="Node2D"]
 
@@ -64,5 +77,17 @@ occluder = SubResource("OccluderPolygon2D_ys3ky")
 
 [node name="Elevator" parent="." instance=ExtResource("4_57k8q")]
 position = Vector2(2016, -80)
+
+[node name="Path2D" parent="." instance=ExtResource("5_uhor8")]
+position = Vector2(168, 0)
+curve = SubResource("Curve2D_iy415")
+loop = false
+needs_input_to_activate = true
+loop_speed = 1.0
+line_speed = 0.5
+
+[node name="Path2D2" parent="." instance=ExtResource("5_uhor8")]
+position = Vector2(424, -48)
+curve = SubResource("Curve2D_8333d")
 
 [editable path="poly_floor"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dedfouj0na3y0"]
 
-[ext_resource type="Script" path="res://Scenes/LevelEnd.gd" id="1_k4gve"]
+[ext_resource type="Script" path="res://Scenes/Obstacles/Static Obstacle/LevelEnd.gd" id="1_k4gve"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8haa"]
 size = Vector2(40, 40)
