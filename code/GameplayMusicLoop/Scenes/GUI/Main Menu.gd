@@ -2,10 +2,13 @@ extends Control
 
 var config = ConfigFile.new()
 var SETTINGS_FILE_PATH = "res://Scenes/GUI/Resources/game_settings.cfg"
+var CONFIG_FILE_PATH = "res://addons/GMLMK2/Config.cfg"
+
+
 
 func _ready():
 	if !FileAccess.file_exists(SETTINGS_FILE_PATH):
-		config.load("res://addons/GMLMK2/Config.cfg")
+		config.load(CONFIG_FILE_PATH)
 		config.save(SETTINGS_FILE_PATH)
 	config.load(SETTINGS_FILE_PATH)
 	if config.get_value("Display", "Fullscreen"):

@@ -6,7 +6,7 @@ extends Control
 @onready var section_label = preload("res://addons/GMLMK2/section_names.tscn")
 @onready var system_section = preload("res://addons/GMLMK2/system_button_divider.tscn")
 @onready var event_list = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/EventList
-@onready var err = config.load("res://addons/GMLMK2/Config.cfg")
+
 
 signal chord_detected(chordName)
 signal melody_complete(melodyNumber)
@@ -19,18 +19,19 @@ var section_to_change = ""
 var key_to_change = ""
 
 var list_of_notes = Array()
-var config = ConfigFile.new()
 
+var config = ConfigFile.new()
+var CONFIG_FILE_PATH = "res://addons/GMLMK2/Config.cfg"
 
 
 func _ready():
-	config.load("res://addons/GMLMK2/Config.cfg")
+	if !FileAccess.file_exists(CONFIG_FILE_PATH):
+		config.set_value("Chords", "", "")
+		config.set_value("Melodies", "", "")
+	config.load(CONFIG_FILE_PATH)
 	visible = false
 	_add_event_to_list()
 	_create_event_list()
-
-func _enter_tree():
-	pass
 
 func _add_event_to_list():
 	for item in event_list.get_children():
@@ -61,10 +62,7 @@ func _add_event_to_list():
 	delete_button.pressed.connect(_on_delete_button_pressed.bind(record_button, delete_button))
 
 func _create_event_list():
-	config.load("res://addons/GMLMK2/Config.cfg")
-	
-	if err != OK:
-		config.save("res://addons/GMLMK2/Saved_Data/config.cfg")
+	config.load(CONFIG_FILE_PATH)
 	
 	for section in config.get_sections():
 		var category = section_label.instantiate()
@@ -161,8 +159,8 @@ func _on_delete_button_pressed(record_button, delete_button):
 		for item in event_list.get_children():
 			item.find_child("LabelEvent").editable = false
 	else: 
-		config.save("res://addons/GMLMK2/Config.cfg")
-		config.load("res://addons/GMLMK2/Config.cfg")
+		config.save(CONFIG_FILE_PATH)
+		config.load(CONFIG_FILE_PATH)
 		
 		is_deleting = false
 		delete_button.find_child("Label").remove_theme_color_override("font_color")
@@ -208,8 +206,8 @@ func _select_button_to_change(button, section, key, notes):
 		section_to_change = ""
 		key_to_change = ""
 		
-		config.save("res://addons/GMLMK2/Config.cfg")
-		config.load("res://addons/GMLMK2/Config.cfg")
+		config.save(CONFIG_FILE_PATH)
+		config.load(CONFIG_FILE_PATH)
 		
 	elif label_event.is_empty():
 			button.find_child("LabelEvent").text = "Change name"

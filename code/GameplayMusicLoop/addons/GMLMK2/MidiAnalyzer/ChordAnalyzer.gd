@@ -6,9 +6,12 @@ signal chord_detected(chord, chordName)
 var noteDictionary = Dictionary()
 var octave_number = 0
 var chordNumber = 0
-var config = ConfigFile.new()
 var chordDictionary = Dictionary()
 var emitted = false
+
+var config = ConfigFile.new()
+var SETTINGS_FILE_PATH = "res://Scenes/GUI/Resources/game_settings.cfg"
+var CONFIG_FILE_PATH = "res://addons/GMLMK2/Config.cfg"
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -21,7 +24,10 @@ func _process(delta):
 	pass
 
 func _initiate_chorddictionary():
-	config.load("res://addons/GMLMK2/Config.cfg")
+	if !FileAccess.file_exists(SETTINGS_FILE_PATH):
+		config.load(CONFIG_FILE_PATH)
+		config.save(SETTINGS_FILE_PATH)
+	config.load(SETTINGS_FILE_PATH)
 	for key in config.get_section_keys("Chords"):
 		chordDictionary[key] = config.get_value("Chords", key)
 	chordNumber = config.get_section_keys("Chords").size()

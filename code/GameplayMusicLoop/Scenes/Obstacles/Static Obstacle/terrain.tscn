@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://pkl7fxvsqcmy"]
+
+[ext_resource type="Script" path="res://Scenes/Obstacles/Static Obstacle/terrain.gd" id="1_jpcgw"]
+
+[sub_resource type="Curve2D" id="Curve2D_ksr0x"]
+bake_interval = 15.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 160, 110, 0, 0, 0, 0, 179, 229, 0, 0, 0, 0, 609, 302, 0, 0, 0, 0, 660, 131, 0, 0, 0, 0, 636, 38, 0, 0, 0, 0, 160, 110)
+}
+point_count = 6
+
+[node name="Terrain" type="StaticBody2D"]
+script = ExtResource("1_jpcgw")
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_ksr0x")
+
+[node name="Line2D" type="Line2D" parent="."]
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
