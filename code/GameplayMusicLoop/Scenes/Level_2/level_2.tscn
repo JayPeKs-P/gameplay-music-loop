@@ -1,8 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=21 format=3 uid="uid://bgdsnhwvcdcxj"]
 
 [ext_resource type="PackedScene" uid="uid://cauwxmou1ssja" path="res://Scenes/GUI/Pause Menu.tscn" id="1_57xxx"]
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
+[ext_resource type="PackedScene" uid="uid://bym2w8ko6klob" path="res://Scenes/Obstacles/Music Interact/rain.tscn" id="3_enui0"]
 [ext_resource type="Script" path="res://Scenes/Level_2/TerrainBlock1.gd" id="3_fkf7p"]
+[ext_resource type="PackedScene" uid="uid://xeg62t0xf3yy" path="res://Scenes/Obstacles/Music Interact/Mooving_Water.tscn" id="5_kxnf0"]
 [ext_resource type="PackedScene" uid="uid://cm5rj67lp7pb8" path="res://Scenes/Obstacles/Music Interact/Mooving_Platform.tscn" id="5_uhor8"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fdftf"]
@@ -12,6 +14,18 @@ colors = PackedColorArray(0.237539, 0.237539, 0.237539, 1, 0.239216, 0.239216, 0
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_er5gr"]
 gradient = SubResource("Gradient_h63gd")
+
+[sub_resource type="Curve2D" id="Curve2D_beky1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -16, 0, 0, 0, 0, 0, 304, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_jkyr2"]
+_data = {
+"points": PackedVector2Array(-6, 31.5, 6, -31.5, 0, 0, -36.0217, 18.0109, 36.0217, -18.0109, 64, -128, -23.3082, -1.58919, 23.3082, 1.58919, 192, -128, -31.2542, -10.0649, 31.2542, 10.0649, 320, -128, -28.6055, -20.6595, 28.6055, 20.6595, 384, -64, -19.0703, -10.5946, 19.0703, 10.5946, 512, 0, 12, -21.5, -12, 21.5, 512, 64, 5, -8, -5, 8, 448, 128, 54.5, 8.5, -54.5, -8.5, 256, 192, 24, 21, -24, -21, 0, 128, 0, 0, 0, 0, 0, 0)
+}
+point_count = 11
 
 [sub_resource type="Gradient" id="Gradient_gy6ar"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -23,15 +37,9 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8, 0.1)
 metadata/_snap_enabled = true
 
-[sub_resource type="Curve2D" id="Curve2D_garc6"]
+[sub_resource type="Curve2D" id="Curve2D_qwpoj"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 232, 8, 0, 0, 0, 0, 576, 0, 0, 0, 0, 0, 832, -40, 0, 0, 0, 0, 960, 128, 0, 0, 0, 0, 1152, 128, 0, 0, 0, 0, 1344, 144, 0, 0, 0, 0, 1536, 128, 0, 0, 0, 0, 1600, -40, 0, 0, 0, 0, 1856, -40, 0, 0, 0, 0, 1848, 192, 0, 0, 0, 0, 1848, 448, 0, 0, 0, 0, 2048, 448, 0, 0, 0, 0, 2240, 448, 0, 0, 0, 0, 2560, 448, 0, 0, 0, 0, 2816, 448, 0, 0, 0, 0, 2816, -40, 0, 0, 0, 0, 2816, -640, 0, 0, 0, 0, 3072, -640, 0, 0, 0, 0, 3712, -704, 0, 0, 0, 0, 3712, 888, 0, 0, 0, 0, -640, 896, 0, 0, 0, 0, -640, -1216, 0, 0, 0, 0, -256, -1216, 0, 0, 0, 0, -272, -904, 0, 0, 0, 0, -272, -584, 0, 0, 0, 0, -264, -328, 0, 0, 0, 0, -280, -56, 0, 0, 0, 0, -264, -8, 0, 0, 0, 0, -152, 40, 0, 0, 0, 0, 0, 8)
-}
-point_count = 31
-
-[sub_resource type="Curve2D" id="Curve2D_beky1"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -16, 0, 0, 0, 0, 0, 304, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 352)
 }
 point_count = 2
 
@@ -40,6 +48,12 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, -127.477, 0, 127.477, 0, 128, -128, 0, 0, 0, 0, 256, 0, 127.811, 0, -127.811, 0, 128, 128, 0, 0, 0, 0, 0, 0)
 }
 point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_0hj3c"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -608)
+}
+point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_077pf"]
 _data = {
@@ -53,13 +67,24 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_0hj3c"]
+[sub_resource type="Curve2D" id="Curve2D_se437"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -608)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -96)
 }
 point_count = 2
 
+[sub_resource type="Curve2D" id="Curve2D_garc6"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 232, 8, 0, 0, 0, 0, 576, 0, 0, 0, 0, 0, 832, -40, 0, 0, 0, 0, 960, 128, 0, 0, 0, 0, 1152, 128, 0, 0, 0, 0, 1344, 144, 0, 0, 0, 0, 1536, 128, 0, 0, 0, 0, 1600, -40, 0, 0, 0, 0, 1856, -40, 0, 0, 0, 0, 1848, 192, 0, 0, 0, 0, 1848, 448, 0, 0, 0, 0, 2048, 448, 0, 0, 0, 0, 2240, 448, 0, 0, 0, 0, 2560, 448, 0, 0, 0, 0, 2816, 448, 0, 0, 0, 0, 2816, -40, 0, 0, 0, 0, 2816, -640, 0, 0, 0, 0, 3072, -640, 0, 0, 0, 0, 3712, -704, 0, 0, 0, 0, 3712, 888, 0, 0, 0, 0, -640, 896, 0, 0, 0, 0, -640, -1216, 0, 0, 0, 0, -256, -1216, 0, 0, 0, 0, -272, -904, 0, 0, 0, 0, -272, -584, 0, 0, 0, 0, -264, -328, 0, 0, 0, 0, -280, -56, 0, 0, 0, 0, -264, -8, 0, 0, 0, 0, -152, 40, 0, 0, 0, 0, 0, 8)
+}
+point_count = 31
+
 [node name="level_2" type="Node2D"]
+
+[node name="PlayerSpawn" type="Node2D" parent="."]
+
+[node name="Checkpoint1" type="Node2D" parent="."]
+position = Vector2(3695, -714)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -67,39 +92,12 @@ point_count = 2
 
 [node name="Background" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_fdftf")
-position = Vector2(4640, -464)
+position = Vector2(4648, -464)
 scale = Vector2(173.125, 50.9219)
 texture = SubResource("GradientTexture2D_er5gr")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-visible = false
 color = Color(0, 0, 0, 1)
-
-[node name="PlayChar" parent="." instance=ExtResource("1_sjsb3")]
-
-[node name="PointLight2D" type="PointLight2D" parent="PlayChar"]
-texture = SubResource("GradientTexture2D_vbxm8")
-texture_scale = 12.23
-
-[node name="PointLight2D" type="PointLight2D" parent="."]
-position = Vector2(624, -240)
-texture = SubResource("GradientTexture2D_vbxm8")
-texture_scale = 12.23
-
-[node name="TerrainBlock1" type="StaticBody2D" parent="."]
-script = ExtResource("3_fkf7p")
-
-[node name="Path2D" type="Path2D" parent="TerrainBlock1"]
-curve = SubResource("Curve2D_garc6")
-
-[node name="Line2D" type="Line2D" parent="TerrainBlock1"]
-
-[node name="Polygon2D" type="Polygon2D" parent="TerrainBlock1"]
-color = Color(0.584314, 0.584314, 0.584314, 1)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="TerrainBlock1"]
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="TerrainBlock1"]
 
 [node name="Platform1" parent="." instance=ExtResource("5_uhor8")]
 position = Vector2(1936, -24)
@@ -108,27 +106,108 @@ loop = false
 needs_input_to_activate = true
 activation_input = "C-Chord"
 
-[node name="CirclePlatform1" parent="." instance=ExtResource("5_uhor8")]
+[node name="Platform2" parent="." instance=ExtResource("5_uhor8")]
+position = Vector2(4288, -320)
+curve = SubResource("Curve2D_jkyr2")
+needs_input_to_activate = true
+loop_speed = 0.2
+start_loop_input = "C-Chord"
+stop_loop_input = "Cm-Chord"
+
+[node name="Rain" parent="." instance=ExtResource("3_enui0")]
+position = Vector2(1216, -728)
+
+[node name="PlayChar" parent="." node_paths=PackedStringArray("spawn_point") instance=ExtResource("1_sjsb3")]
+spawn_point = NodePath("../PlayerSpawn")
+
+[node name="PointLight2D" type="PointLight2D" parent="PlayChar"]
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="SelfMovPlatform" type="Node" parent="."]
+
+[node name="MovingPlatform1" parent="SelfMovPlatform" instance=ExtResource("5_uhor8")]
+position = Vector2(3896, -672)
+curve = SubResource("Curve2D_qwpoj")
+loop = false
+line_speed = 0.75
+
+[node name="CirclePlatform1" parent="SelfMovPlatform" instance=ExtResource("5_uhor8")]
 position = Vector2(2368, -24)
 curve = SubResource("Curve2D_xodyd")
 
-[node name="Log1" parent="." instance=ExtResource("5_uhor8")]
+[node name="Elevators" type="Node" parent="."]
+
+[node name="Elevator1" parent="Elevators" instance=ExtResource("5_uhor8")]
+position = Vector2(2752, -24)
+curve = SubResource("Curve2D_0hj3c")
+loop = false
+needs_input_to_activate = true
+activation_input = "Elevator-Melody"
+
+[node name="Water" type="Node" parent="."]
+
+[node name="MW1Log1" parent="Water" instance=ExtResource("5_uhor8")]
 position = Vector2(1080, 80)
 curve = SubResource("Curve2D_077pf")
 loop = false
 needs_input_to_activate = true
 activation_input = "Rain-Melody"
 
-[node name="Log2" parent="." instance=ExtResource("5_uhor8")]
+[node name="MW1Log2" parent="Water" instance=ExtResource("5_uhor8")]
 position = Vector2(1336, 80)
 curve = SubResource("Curve2D_w4xjl")
 loop = false
 needs_input_to_activate = true
 activation_input = "Rain-Melody"
 
-[node name="Elevator1" parent="." instance=ExtResource("5_uhor8")]
-position = Vector2(2752, -24)
-curve = SubResource("Curve2D_0hj3c")
-loop = false
+[node name="MoovingWater1" parent="Water" instance=ExtResource("5_kxnf0")]
+position = Vector2(1216, 224)
+curve = SubResource("Curve2D_se437")
 needs_input_to_activate = true
-activation_input = "Elevator-Melody"
+water_speed = 1.0
+activation_input = "Rain-Melody"
+
+[node name="Terrain" type="Node" parent="."]
+
+[node name="TerrainBlock1" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("3_fkf7p")
+
+[node name="Path2D" type="Path2D" parent="Terrain/TerrainBlock1"]
+curve = SubResource("Curve2D_garc6")
+
+[node name="Line2D" type="Line2D" parent="Terrain/TerrainBlock1"]
+
+[node name="Polygon2D" type="Polygon2D" parent="Terrain/TerrainBlock1"]
+color = Color(0.584314, 0.584314, 0.584314, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain/TerrainBlock1"]
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Terrain/TerrainBlock1"]
+
+[node name="Lights" type="Node" parent="."]
+
+[node name="PointLight2D" type="PointLight2D" parent="Lights"]
+position = Vector2(624, -240)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lights"]
+position = Vector2(1720, -280)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="PointLight2D3" type="PointLight2D" parent="Lights"]
+position = Vector2(2584, -288)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="PointLight2D4" type="PointLight2D" parent="Lights"]
+position = Vector2(3232, -872)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="PointLight2D5" type="PointLight2D" parent="Lights"]
+position = Vector2(4280, -528)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23

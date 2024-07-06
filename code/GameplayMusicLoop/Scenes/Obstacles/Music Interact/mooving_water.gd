@@ -37,5 +37,7 @@ func _physics_process(_delta):
 			animation.pause()
 			is_moving = false
 
-func _drown():
-	
+
+func _on_area_2d_body_entered(body):
+	if body is Player:
+		body.handle_danger()
