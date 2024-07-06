@@ -3,11 +3,11 @@
 [ext_resource type="Script" path="res://Scenes/Obstacles/Music Interact/mooving_platform.gd" id="1_omda4"]
 [ext_resource type="Texture2D" uid="uid://oxkbwlu268dr" path="res://Scenes/Textures/placeholder_texture.png" id="2_xm114"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p4ycl"]
-size = Vector2(32, 120)
-
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_070ws"]
 polygon = PackedVector2Array(-16, 60, 16, 60, 16, -60, -16, -60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_825be"]
+size = Vector2(32, 120)
 
 [sub_resource type="Animation" id="Animation_2f1q6"]
 length = 0.001
@@ -65,12 +65,12 @@ texture = ExtResource("2_xm114")
 region_enabled = true
 region_rect = Rect2(-88, -72, 32, 120)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
-position = Vector2(7.15256e-07, -3.12648e-14)
-shape = SubResource("RectangleShape2D_p4ycl")
-
 [node name="LightOccluder2D" type="LightOccluder2D" parent="AnimatableBody2D"]
 occluder = SubResource("OccluderPolygon2D_070ws")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+position = Vector2(-0.000209634, -5.76981e-05)
+shape = SubResource("RectangleShape2D_825be")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

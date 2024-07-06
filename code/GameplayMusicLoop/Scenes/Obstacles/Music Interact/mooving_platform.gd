@@ -31,7 +31,7 @@ func _ready():
 
 
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if !needs_input_to_activate:
 		path.progress += loop_speed
 		

@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3 uid="uid://xeg62t0xf3yy"]
+
+[ext_resource type="Script" path="res://Scenes/Obstacles/Music Interact/mooving_water.gd" id="1_bx2v0"]
+[ext_resource type="Texture2D" uid="uid://c1alg28uob170" path="res://Scenes/Textures/water_texture.png" id="2_wjyce"]
+
+[sub_resource type="Curve2D" id="Curve2D_6garv"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ecdn4"]
+polygon = PackedVector2Array(-144.001, 223.999, 143.999, 224.001, 144.001, -223.999, -143.999, -224.001)
+
+[sub_resource type="Animation" id="Animation_2f1q6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_8gqxf"]
+resource_name = "move"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(-1.56, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ao2yp"]
+_data = {
+"RESET": SubResource("Animation_2f1q6"),
+"move": SubResource("Animation_8gqxf")
+}
+
+[node name="Mooving_Water" type="Path2D"]
+curve = SubResource("Curve2D_6garv")
+script = ExtResource("1_bx2v0")
+needs_input_to_activate = null
+water_speed = null
+activation_input = null
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+rotation = -1.5708
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D"]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+rotation = -1.5708
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D"]
+rotation = 1.56998
+texture = ExtResource("2_wjyce")
+region_enabled = true
+region_rect = Rect2(0, 0, 448, 288)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="AnimatableBody2D"]
+occluder = SubResource("OccluderPolygon2D_ecdn4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ao2yp")
+}
