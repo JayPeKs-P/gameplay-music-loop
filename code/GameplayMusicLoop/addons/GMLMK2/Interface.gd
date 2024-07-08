@@ -174,6 +174,7 @@ func _select_button_to_change(button, section, key, notes):
 	var label_input = "|"
 	var counter = 0
 	
+	DisplayServer.clipboard_set(label_event)
 	
 	if is_deleting:
 		button.queue_free()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=31 format=3 uid="uid://bgdsnhwvcdcxj"]
 
 [ext_resource type="PackedScene" uid="uid://cauwxmou1ssja" path="res://Scenes/GUI/Pause Menu.tscn" id="1_57xxx"]
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://Scenes/Level_2/TerrainBlock1.gd" id="3_fkf7p"]
 [ext_resource type="PackedScene" uid="uid://xeg62t0xf3yy" path="res://Scenes/Obstacles/Music Interact/Mooving_Water.tscn" id="5_kxnf0"]
 [ext_resource type="PackedScene" uid="uid://cm5rj67lp7pb8" path="res://Scenes/Obstacles/Music Interact/Mooving_Platform.tscn" id="5_uhor8"]
+[ext_resource type="Script" path="res://Scenes/Level_2/TerrainBlock2.gd" id="7_v08ey"]
+[ext_resource type="Script" path="res://Scenes/Level_2/TerrainBlock3.gd" id="8_gdice"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fdftf"]
 
@@ -26,6 +28,12 @@ _data = {
 "points": PackedVector2Array(-6, 31.5, 6, -31.5, 0, 0, -36.0217, 18.0109, 36.0217, -18.0109, 64, -128, -23.3082, -1.58919, 23.3082, 1.58919, 192, -128, -31.2542, -10.0649, 31.2542, 10.0649, 320, -128, -28.6055, -20.6595, 28.6055, 20.6595, 384, -64, -19.0703, -10.5946, 19.0703, 10.5946, 512, 0, 12, -21.5, -12, 21.5, 512, 64, 5, -8, -5, 8, 448, 128, 54.5, 8.5, -54.5, -8.5, 256, 192, 24, 21, -24, -21, 0, 128, 0, 0, 0, 0, 0, 0)
 }
 point_count = 11
+
+[sub_resource type="Curve2D" id="Curve2D_ke121"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, -91, 0, 91, 0, 264, 296, 0, 0, 0, 0, 528, 0)
+}
+point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_gy6ar"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -55,6 +63,12 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Curve2D" id="Curve2D_p6flf"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -640)
+}
+point_count = 2
+
 [sub_resource type="Curve2D" id="Curve2D_077pf"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -96)
@@ -73,11 +87,47 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Curve2D" id="Curve2D_4ucqw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -224)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_tqp6r"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -224)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_n875p"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -224)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_iam1o"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -224)
+}
+point_count = 2
+
 [sub_resource type="Curve2D" id="Curve2D_garc6"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 232, 8, 0, 0, 0, 0, 576, 0, 0, 0, 0, 0, 832, -40, 0, 0, 0, 0, 960, 128, 0, 0, 0, 0, 1152, 128, 0, 0, 0, 0, 1344, 144, 0, 0, 0, 0, 1536, 128, 0, 0, 0, 0, 1600, -40, 0, 0, 0, 0, 1856, -40, 0, 0, 0, 0, 1848, 192, 0, 0, 0, 0, 1848, 448, 0, 0, 0, 0, 2048, 448, 0, 0, 0, 0, 2240, 448, 0, 0, 0, 0, 2560, 448, 0, 0, 0, 0, 2816, 448, 0, 0, 0, 0, 2816, -40, 0, 0, 0, 0, 2816, -640, 0, 0, 0, 0, 3072, -640, 0, 0, 0, 0, 3712, -704, 0, 0, 0, 0, 3712, 888, 0, 0, 0, 0, -640, 896, 0, 0, 0, 0, -640, -1216, 0, 0, 0, 0, -256, -1216, 0, 0, 0, 0, -272, -904, 0, 0, 0, 0, -272, -584, 0, 0, 0, 0, -264, -328, 0, 0, 0, 0, -280, -56, 0, 0, 0, 0, -264, -8, 0, 0, 0, 0, -152, 40, 0, 0, 0, 0, 0, 8)
 }
 point_count = 31
+
+[sub_resource type="Curve2D" id="Curve2D_7xg3n"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5056, -192, 0, 0, 0, 0, 5056, -192, 0, 0, 0, 0, 5760, -256, 0, 0, 0, 0, 5824, 192, 0, 0, 0, 0, 6528, 192, 0, 0, 0, 0, 6592, 0, 0, 0, 0, 0, 6912, -128, 0, 0, 0, 0, 7680, -192, 0, 0, 0, 0, 8000, -192, 0, 0, 0, 0, 8064, 192, 0, 0, 0, 0, 8640, 192, 0, 0, 0, 0, 8704, -192, 0, 0, 0, 0, 9024, -192, 0, 0, 0, 0, 9216, 640, 0, 0, 0, 0, 9216, -832, 0, 0, 0, 0, 9600, -832, 0, 0, 0, 0, 9600, 896, 0, 0, 0, 0, 5056, 896, 0, 0, 0, 0, 5056, -192)
+}
+point_count = 19
+
+[sub_resource type="Curve2D" id="Curve2D_mdrtq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 6608, -104, 0, 0, 0, 0, 6856, -248, 0, 0, 0, 0, 7104, -384, 0, 0, 0, 0, 7352, -392, 0, 0, 0, 0, 7488, -328, 0, 0, 0, 0, 7680, -384, 0, 0, 0, 0, 8000, -344, 0, 0, 0, 0, 8320, -384, 0, 0, 0, 0, 8640, -384, 0, 0, 0, 0, 9024, -384, 0, 0, 0, 0, 9040, -504, 0, 0, 0, 0, 9024, -704, 0, 0, 0, 0, 8960, -896, 0, 0, 0, 0, 8960, -1216, 0, 0, 0, 0, 8960, -1728, 0, 0, 0, 0, 6720, -1728, 0, 0, 0, 0, 6720, -768, 0, 0, 0, 0, 6608, -104)
+}
+point_count = 18
 
 [node name="level_2" type="Node2D"]
 
@@ -97,6 +147,7 @@ scale = Vector2(173.125, 50.9219)
 texture = SubResource("GradientTexture2D_er5gr")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Platform1" parent="." instance=ExtResource("5_uhor8")]
@@ -110,9 +161,15 @@ activation_input = "C-Chord"
 position = Vector2(4288, -320)
 curve = SubResource("Curve2D_jkyr2")
 needs_input_to_activate = true
-loop_speed = 0.2
 start_loop_input = "C-Chord"
 stop_loop_input = "Cm-Chord"
+
+[node name="Platform3" parent="." instance=ExtResource("5_uhor8")]
+position = Vector2(8088, -168)
+curve = SubResource("Curve2D_ke121")
+loop = false
+needs_input_to_activate = true
+activation_input = "C-Chord"
 
 [node name="Rain" parent="." instance=ExtResource("3_enui0")]
 position = Vector2(1216, -728)
@@ -145,6 +202,13 @@ loop = false
 needs_input_to_activate = true
 activation_input = "Elevator-Melody"
 
+[node name="Elevator2" parent="Elevators" instance=ExtResource("5_uhor8")]
+position = Vector2(9120, -176)
+curve = SubResource("Curve2D_p6flf")
+loop = false
+needs_input_to_activate = true
+activation_input = "Elevator-Melody"
+
 [node name="Water" type="Node" parent="."]
 
 [node name="MW1Log1" parent="Water" instance=ExtResource("5_uhor8")]
@@ -162,13 +226,39 @@ needs_input_to_activate = true
 activation_input = "Rain-Melody"
 
 [node name="MoovingWater1" parent="Water" instance=ExtResource("5_kxnf0")]
-position = Vector2(1216, 224)
+position = Vector2(2008, 224)
 curve = SubResource("Curve2D_se437")
 needs_input_to_activate = true
 water_speed = 1.0
 activation_input = "Rain-Melody"
 
+[node name="MW2Log1" parent="Water" instance=ExtResource("5_uhor8")]
+position = Vector2(5944, 56)
+curve = SubResource("Curve2D_4ucqw")
+loop = false
+
+[node name="MW2Log2" parent="Water" instance=ExtResource("5_uhor8")]
+position = Vector2(6200, 56)
+curve = SubResource("Curve2D_tqp6r")
+loop = false
+
+[node name="MW2Log3" parent="Water" instance=ExtResource("5_uhor8")]
+position = Vector2(6480, 56)
+curve = SubResource("Curve2D_n875p")
+loop = false
+
+[node name="Mooving_Water2" parent="Water" instance=ExtResource("5_kxnf0")]
+position = Vector2(6616, 200)
+curve = SubResource("Curve2D_iam1o")
+needs_input_to_activate = false
+water_speed = 1.0
+
 [node name="Terrain" type="Node" parent="."]
+
+[node name="Death_Water1" parent="Terrain" instance=ExtResource("5_kxnf0")]
+position = Vector2(4520, 584)
+needs_input_to_activate = false
+water_speed = 1.0
 
 [node name="TerrainBlock1" type="StaticBody2D" parent="Terrain"]
 script = ExtResource("3_fkf7p")
@@ -184,6 +274,38 @@ color = Color(0.584314, 0.584314, 0.584314, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain/TerrainBlock1"]
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="Terrain/TerrainBlock1"]
+
+[node name="Death_Water2" parent="Terrain" instance=ExtResource("5_kxnf0")]
+position = Vector2(9192, 200)
+water_speed = 1.0
+
+[node name="TerrainBlock2" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("7_v08ey")
+
+[node name="Path2D" type="Path2D" parent="Terrain/TerrainBlock2"]
+curve = SubResource("Curve2D_7xg3n")
+
+[node name="Line2D" type="Line2D" parent="Terrain/TerrainBlock2"]
+
+[node name="Polygon2D" type="Polygon2D" parent="Terrain/TerrainBlock2"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain/TerrainBlock2"]
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Terrain/TerrainBlock2"]
+
+[node name="TerrainBlock3" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("8_gdice")
+
+[node name="Path2D" type="Path2D" parent="Terrain/TerrainBlock3"]
+curve = SubResource("Curve2D_mdrtq")
+
+[node name="Line2D" type="Line2D" parent="Terrain/TerrainBlock3"]
+
+[node name="Polygon2D" type="Polygon2D" parent="Terrain/TerrainBlock3"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain/TerrainBlock3"]
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Terrain/TerrainBlock3"]
 
 [node name="Lights" type="Node" parent="."]
 

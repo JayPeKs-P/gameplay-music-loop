@@ -36,12 +36,14 @@ func _physics_process(_delta):
 		path.progress += loop_speed
 		
 	elif loop && needs_input_to_activate:
-		if ((MidiAnalyzer.get_played_melody() == stop_loop_input || MidiAnalyzer.get_played_chord() == stop_loop_input) || Input.is_key_pressed(KEY_Q)) && is_moving:
-			is_moving = false
-		if ((MidiAnalyzer.get_played_melody() == start_loop_input || MidiAnalyzer.get_played_chord() == start_loop_input) || Input.is_key_pressed(KEY_E)) && !is_moving:
-			is_moving = true
 		if is_moving:
 			path.progress += loop_speed
+		if ((MidiAnalyzer.get_played_melody() == stop_loop_input || MidiAnalyzer.get_played_chord() == stop_loop_input) || Input.is_key_pressed(KEY_Q)) && is_moving:
+			is_moving = false
+			await get_tree().create_timer(1).timeout
+		if ((MidiAnalyzer.get_played_melody() == start_loop_input || MidiAnalyzer.get_played_chord() == start_loop_input) || Input.is_key_pressed(KEY_E)) && !is_moving:
+			is_moving = true
+			await get_tree().create_timer(1).timeout
 		
 	elif !loop && needs_input_to_activate:
 		time_passed += 1
