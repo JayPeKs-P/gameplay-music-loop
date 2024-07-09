@@ -1,6 +1,7 @@
-[gd_scene load_steps=31 format=3 uid="uid://bgdsnhwvcdcxj"]
+[gd_scene load_steps=37 format=3 uid="uid://bgdsnhwvcdcxj"]
 
 [ext_resource type="PackedScene" uid="uid://cauwxmou1ssja" path="res://Scenes/GUI/Pause Menu.tscn" id="1_57xxx"]
+[ext_resource type="PackedScene" uid="uid://oqm1byswhqpf" path="res://Scenes/Obstacles/Static Obstacle/CheckpointHandler.tscn" id="1_pxai0"]
 [ext_resource type="PackedScene" uid="uid://c44thvmm1q2pt" path="res://Scenes/PlayChar.tscn" id="1_sjsb3"]
 [ext_resource type="PackedScene" uid="uid://bym2w8ko6klob" path="res://Scenes/Obstacles/Music Interact/rain.tscn" id="3_enui0"]
 [ext_resource type="Script" path="res://Scenes/Level_2/TerrainBlock1.gd" id="3_fkf7p"]
@@ -8,6 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://cm5rj67lp7pb8" path="res://Scenes/Obstacles/Music Interact/Mooving_Platform.tscn" id="5_uhor8"]
 [ext_resource type="Script" path="res://Scenes/Level_2/TerrainBlock2.gd" id="7_v08ey"]
 [ext_resource type="Script" path="res://Scenes/Level_2/TerrainBlock3.gd" id="8_gdice"]
+[ext_resource type="PackedScene" uid="uid://jsmkyivml4oj" path="res://Scenes/Obstacles/Static Obstacle/DeathPlane.tscn" id="10_0bpv5"]
+[ext_resource type="PackedScene" uid="uid://dedfouj0na3y0" path="res://Scenes/Obstacles/Static Obstacle/LevelEnd.tscn" id="11_hb3b3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs3tm"]
+size = Vector2(50, 248)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fdftf"]
 
@@ -113,15 +119,15 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_garc6"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 232, 8, 0, 0, 0, 0, 576, 0, 0, 0, 0, 0, 832, -40, 0, 0, 0, 0, 960, 128, 0, 0, 0, 0, 1152, 128, 0, 0, 0, 0, 1344, 144, 0, 0, 0, 0, 1536, 128, 0, 0, 0, 0, 1600, -40, 0, 0, 0, 0, 1856, -40, 0, 0, 0, 0, 1848, 192, 0, 0, 0, 0, 1848, 448, 0, 0, 0, 0, 2048, 448, 0, 0, 0, 0, 2240, 448, 0, 0, 0, 0, 2560, 448, 0, 0, 0, 0, 2816, 448, 0, 0, 0, 0, 2816, -40, 0, 0, 0, 0, 2816, -640, 0, 0, 0, 0, 3072, -640, 0, 0, 0, 0, 3712, -704, 0, 0, 0, 0, 3712, 888, 0, 0, 0, 0, -640, 896, 0, 0, 0, 0, -640, -1216, 0, 0, 0, 0, -256, -1216, 0, 0, 0, 0, -272, -904, 0, 0, 0, 0, -272, -584, 0, 0, 0, 0, -264, -328, 0, 0, 0, 0, -280, -56, 0, 0, 0, 0, -264, -8, 0, 0, 0, 0, -152, 40, 0, 0, 0, 0, 0, 8)
+"points": PackedVector2Array(0, 0, 0, 0, 0, -96, 0, 0, 0, 0, 488, -72, 0, 0, 0, 0, 832, -72, 0, 0, 0, 0, 960, 128, 0, 0, 0, 0, 1152, 128, 0, 0, 0, 0, 1344, 144, 0, 0, 0, 0, 1536, 128, 0, 0, 0, 0, 1600, -40, 0, 0, 0, 0, 1856, -40, 0, 0, 0, 0, 1848, 192, 0, 0, 0, 0, 1848, 448, 0, 0, 0, 0, 2048, 448, 0, 0, 0, 0, 2240, 448, 0, 0, 0, 0, 2560, 448, 0, 0, 0, 0, 2816, 448, 0, 0, 0, 0, 2816, -40, 0, 0, 0, 0, 2816, -640, 0, 0, 0, 0, 3072, -640, 0, 0, 0, 0, 3712, -704, 0, 0, 0, 0, 3712, 888, 0, 0, 0, 0, -640, 896, 0, 0, 0, 0, -640, -1216, 0, 0, 0, 0, -256, -1216, 0, 0, 0, 0, -272, -904, 0, 0, 0, 0, -272, -584, 0, 0, 0, 0, -264, -328, 0, 0, 0, 0, -320, -192, 0, 0, 0, 0, -256, -96, 0, 0, 0, 0, 0, -96)
 }
-point_count = 31
+point_count = 29
 
-[sub_resource type="Curve2D" id="Curve2D_7xg3n"]
+[sub_resource type="Curve2D" id="Curve2D_k0a7w"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 5056, -192, 0, 0, 0, 0, 5056, -192, 0, 0, 0, 0, 5760, -256, 0, 0, 0, 0, 5824, 192, 0, 0, 0, 0, 6528, 192, 0, 0, 0, 0, 6592, 0, 0, 0, 0, 0, 6912, -128, 0, 0, 0, 0, 7680, -192, 0, 0, 0, 0, 8000, -192, 0, 0, 0, 0, 8064, 192, 0, 0, 0, 0, 8640, 192, 0, 0, 0, 0, 8704, -192, 0, 0, 0, 0, 9024, -192, 0, 0, 0, 0, 9216, 640, 0, 0, 0, 0, 9216, -832, 0, 0, 0, 0, 9600, -832, 0, 0, 0, 0, 9600, 896, 0, 0, 0, 0, 5056, 896, 0, 0, 0, 0, 5056, -192)
+"points": PackedVector2Array(0, 0, 0, 0, 4992, -256, 0, 0, 0, 0, 5696, -320, 0, 0, 0, 0, 5824, 128, 0, 0, 0, 0, 6592, 128, 0, 0, 0, 0, 6600, -24, 0, 0, 0, 0, 7104, -192, 0, 0, 0, 0, 7936, -192, 0, 0, 0, 0, 8128, 192, 0, 0, 0, 0, 8576, 192, 0, 0, 0, 0, 8768, -192, 0, 0, 0, 0, 9048, -192, 0, 0, 0, 0, 9048, 192, 0, 0, 0, 0, 9216, 192, 0, 0, 0, 0, 9216, -832, 0, 0, 0, 0, 9664, -832, 0, 0, 0, 0, 9664, 832, 0, 0, 0, 0, 4992, 832, 0, 0, 0, 0, 4992, -256)
 }
-point_count = 19
+point_count = 18
 
 [sub_resource type="Curve2D" id="Curve2D_mdrtq"]
 _data = {
@@ -129,12 +135,27 @@ _data = {
 }
 point_count = 18
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l07gp"]
+size = Vector2(976, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_os41v"]
+size = Vector2(1280, 44)
+
 [node name="level_2" type="Node2D"]
 
 [node name="PlayerSpawn" type="Node2D" parent="."]
+position = Vector2(0, -104)
+
+[node name="CheckpointHandler" parent="." node_paths=PackedStringArray("checkpoint") instance=ExtResource("1_pxai0")]
+position = Vector2(5168, -344)
+checkpoint = NodePath("../Checkpoint1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckpointHandler"]
+position = Vector2(16, -32)
+shape = SubResource("RectangleShape2D_cs3tm")
 
 [node name="Checkpoint1" type="Node2D" parent="."]
-position = Vector2(3695, -714)
+position = Vector2(5184, -288)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -175,6 +196,7 @@ activation_input = "C-Chord"
 position = Vector2(1216, -728)
 
 [node name="PlayChar" parent="." node_paths=PackedStringArray("spawn_point") instance=ExtResource("1_sjsb3")]
+position = Vector2(0, -104)
 spawn_point = NodePath("../PlayerSpawn")
 
 [node name="PointLight2D" type="PointLight2D" parent="PlayChar"]
@@ -226,7 +248,7 @@ needs_input_to_activate = true
 activation_input = "Rain-Melody"
 
 [node name="MoovingWater1" parent="Water" instance=ExtResource("5_kxnf0")]
-position = Vector2(2008, 224)
+position = Vector2(560, 224)
 curve = SubResource("Curve2D_se437")
 needs_input_to_activate = true
 water_speed = 1.0
@@ -236,29 +258,27 @@ activation_input = "Rain-Melody"
 position = Vector2(5944, 56)
 curve = SubResource("Curve2D_4ucqw")
 loop = false
+line_speed = 0.75
 
 [node name="MW2Log2" parent="Water" instance=ExtResource("5_uhor8")]
 position = Vector2(6200, 56)
 curve = SubResource("Curve2D_tqp6r")
 loop = false
+line_speed = 0.75
 
 [node name="MW2Log3" parent="Water" instance=ExtResource("5_uhor8")]
 position = Vector2(6480, 56)
 curve = SubResource("Curve2D_n875p")
 loop = false
+line_speed = 0.75
 
 [node name="Mooving_Water2" parent="Water" instance=ExtResource("5_kxnf0")]
 position = Vector2(6616, 200)
 curve = SubResource("Curve2D_iam1o")
 needs_input_to_activate = false
-water_speed = 1.0
+water_speed = 0.75
 
 [node name="Terrain" type="Node" parent="."]
-
-[node name="Death_Water1" parent="Terrain" instance=ExtResource("5_kxnf0")]
-position = Vector2(4520, 584)
-needs_input_to_activate = false
-water_speed = 1.0
 
 [node name="TerrainBlock1" type="StaticBody2D" parent="Terrain"]
 script = ExtResource("3_fkf7p")
@@ -275,15 +295,16 @@ color = Color(0.584314, 0.584314, 0.584314, 1)
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="Terrain/TerrainBlock1"]
 
-[node name="Death_Water2" parent="Terrain" instance=ExtResource("5_kxnf0")]
-position = Vector2(9192, 200)
+[node name="DeathWater1" parent="Terrain" instance=ExtResource("5_kxnf0")]
+position = Vector2(9200, 264)
+needs_input_to_activate = true
 water_speed = 1.0
 
 [node name="TerrainBlock2" type="StaticBody2D" parent="Terrain"]
 script = ExtResource("7_v08ey")
 
 [node name="Path2D" type="Path2D" parent="Terrain/TerrainBlock2"]
-curve = SubResource("Curve2D_7xg3n")
+curve = SubResource("Curve2D_k0a7w")
 
 [node name="Line2D" type="Line2D" parent="Terrain/TerrainBlock2"]
 
@@ -333,3 +354,33 @@ texture_scale = 12.23
 position = Vector2(4280, -528)
 texture = SubResource("GradientTexture2D_vbxm8")
 texture_scale = 12.23
+
+[node name="PointLight2D6" type="PointLight2D" parent="Lights"]
+position = Vector2(5320, -424)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="PointLight2D7" type="PointLight2D" parent="Lights"]
+position = Vector2(6208, -312)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="PointLight2D8" type="PointLight2D" parent="Lights"]
+position = Vector2(9280, -1040)
+texture = SubResource("GradientTexture2D_vbxm8")
+texture_scale = 12.23
+
+[node name="DeathPlane" parent="." instance=ExtResource("10_0bpv5")]
+position = Vector2(2304, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathPlane"]
+position = Vector2(32, 104)
+shape = SubResource("RectangleShape2D_l07gp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DeathPlane"]
+position = Vector2(2048, 106)
+shape = SubResource("RectangleShape2D_os41v")
+
+[node name="LevelEnd" parent="." instance=ExtResource("11_hb3b3")]
+position = Vector2(9368, -1032)
+simultaneous_scene = "res://Scenes/GUI/Main Menu.tscn"

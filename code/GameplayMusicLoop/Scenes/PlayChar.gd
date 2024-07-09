@@ -40,3 +40,6 @@ func reset_player():
 	global_position = spawn_point.global_position
 	visible = true
 	can_control = true
+
+func set_spawnpoint(checkpoint):
+	spawn_point = checkpoint

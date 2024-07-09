@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://rtw0tp1if0ah"]
+[gd_scene load_steps=19 format=3 uid="uid://rtw0tp1if0ah"]
 
 [ext_resource type="PackedScene" uid="uid://c53ql2wlrkyvg" path="res://Scenes/Obstacles/Music Interact/Water.tscn" id="1_lwnu0"]
 [ext_resource type="PackedScene" uid="uid://dj8b1ju6ruygq" path="res://Scenes/Obstacles/Static Obstacle/Block.tscn" id="1_wl1lu"]
@@ -31,7 +31,13 @@ gradient = SubResource("Gradient_o7vka")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dobar"]
+size = Vector2(44.2307, 20)
+
 [node name="Level_1" type="Node2D"]
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(72, 480)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(576, 324)
@@ -82,8 +88,9 @@ position = Vector2(728, 392)
 collision_layer = 2
 collision_mask = 2
 
-[node name="PlayChar" parent="." instance=ExtResource("3_neebi")]
+[node name="PlayChar" parent="." node_paths=PackedStringArray("spawn_point") instance=ExtResource("3_neebi")]
 position = Vector2(72, 480)
+spawn_point = NodePath("../SpawnPoint")
 
 [node name="Block6" parent="." instance=ExtResource("1_wl1lu")]
 position = Vector2(3005, 480)
@@ -265,8 +272,13 @@ texture = SubResource("GradientTexture2D_3oyf1")
 position = Vector2(2798, 584)
 scale = Vector2(8.32002, 1)
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathPlane"]
+position = Vector2(3.125, 0)
+shape = SubResource("RectangleShape2D_dobar")
+
 [node name="LevelEnd" parent="." instance=ExtResource("11_lnt6c")]
 position = Vector2(3394, 291)
+simultaneous_scene = "res://Scenes/Level_2/level_2.tscn"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
