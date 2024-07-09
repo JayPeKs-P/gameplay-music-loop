@@ -168,7 +168,6 @@ scale = Vector2(173.125, 50.9219)
 texture = SubResource("GradientTexture2D_er5gr")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Platform1" parent="." instance=ExtResource("5_uhor8")]
@@ -182,8 +181,8 @@ activation_input = "C-Chord"
 position = Vector2(4288, -320)
 curve = SubResource("Curve2D_jkyr2")
 needs_input_to_activate = true
-start_loop_input = "C-Chord"
-stop_loop_input = "Cm-Chord"
+start_loop_input = "Cm-Chord"
+stop_loop_input = "C-Chord"
 
 [node name="Platform3" parent="." instance=ExtResource("5_uhor8")]
 position = Vector2(8088, -168)
@@ -214,6 +213,8 @@ line_speed = 0.75
 [node name="CirclePlatform1" parent="SelfMovPlatform" instance=ExtResource("5_uhor8")]
 position = Vector2(2368, -24)
 curve = SubResource("Curve2D_xodyd")
+start_loop_input = "Cm-Chord"
+stop_loop_input = "C-Chord"
 
 [node name="Elevators" type="Node" parent="."]
 
@@ -259,24 +260,28 @@ position = Vector2(5944, 56)
 curve = SubResource("Curve2D_4ucqw")
 loop = false
 line_speed = 0.75
+activation_input = "Rain-Melody"
 
 [node name="MW2Log2" parent="Water" instance=ExtResource("5_uhor8")]
 position = Vector2(6200, 56)
 curve = SubResource("Curve2D_tqp6r")
 loop = false
 line_speed = 0.75
+activation_input = "Rain-Melody"
 
 [node name="MW2Log3" parent="Water" instance=ExtResource("5_uhor8")]
 position = Vector2(6480, 56)
 curve = SubResource("Curve2D_n875p")
 loop = false
 line_speed = 0.75
+activation_input = "Rain-Melody"
 
 [node name="Mooving_Water2" parent="Water" instance=ExtResource("5_kxnf0")]
 position = Vector2(6616, 200)
 curve = SubResource("Curve2D_iam1o")
 needs_input_to_activate = false
 water_speed = 0.75
+activation_input = "Rain-Melody"
 
 [node name="Terrain" type="Node" parent="."]
 
