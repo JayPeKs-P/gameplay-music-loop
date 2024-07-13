@@ -26,7 +26,6 @@ func _ready():
 	if config.get_value("Display", "Fullscreen"):
 		full_screen_button.set_pressed_no_signal(true)
 	_create_event_list()
-	
 
 
 func _create_event_list():
@@ -60,7 +59,7 @@ func _create_event_list():
 			
 			button.pressed.connect(_select_button_to_change.bind(button, section, key, notes))
 
-func _select_button_to_change(button, section, key, notes):
+func _select_button_to_change(button, section, key, _notes):
 	var label_input = "|"
 	var counter = 0
 	

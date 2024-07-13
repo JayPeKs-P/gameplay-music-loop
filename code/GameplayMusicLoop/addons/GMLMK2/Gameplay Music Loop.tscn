@@ -5,6 +5,7 @@
 
 [node name="Gameplay Music Loop" type="Control"]
 visible = false
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,6 +32,14 @@ theme_override_constants/margin_bottom = 12
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
 layout_mode = 2
 
+[node name="CheckBox" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+tooltip_text = "If checked, removes all functionality of this plugin,
+except the \"copy name to clipboard\" aspect of each
+button. Used to make the plugin less spaceconsuming. "
+text = "Compact Mode
+"
+
 [node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -41,6 +50,7 @@ size_flags_horizontal = 3
 
 [node name="MidiAnalyzer" parent="." instance=ExtResource("2_vhrqm")]
 
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
 [connection signal="chord_detected" from="MidiAnalyzer" to="." method="_on_midi_analyzer_chord_detected"]
 [connection signal="melody_complete" from="MidiAnalyzer" to="." method="_on_midi_analyzer_melody_complete"]
 [connection signal="note_pressed" from="MidiAnalyzer" to="." method="_on_midi_analyzer_note_pressed"]
