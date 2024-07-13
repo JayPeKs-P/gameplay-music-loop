@@ -17,7 +17,7 @@
 
 ### Abstract
 
-`Insert your project description here, and keep it up-to-date.`
+`Our Project "Gameplay Music Loop" is a Godot Plugin that can analyze MIDI input from an instrument and recognize if certain chords or melodies have been played. If they have, it can send a signal to other scripts, that allow the programmer to influence the game directly. In other words it allows for a live musician to influence the game and the world around the player.`
 
 `--- 8< --- READ, THEN REPLACE WITH CUSTOM CONTENT BELOW HERE --- 8< ---`
 
