@@ -1,0 +1,6 @@
+To use the plugin the programmer simply needs to plug in the MIDI device before starting Godot.
+When the device is correctly connected, then Godot will print a message into the console.
+
+To add a new chord or melody into the plugin, the user needs to push either the "add chord" or the "add melody" buttons above the chord and melody registers.
+
+When a new chord or melody has been added, the user can push the record button to active record mode. Now the user 
