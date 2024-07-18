@@ -1,6 +1,16 @@
-To use the plugin the programmer simply needs to plug in the MIDI device before starting Godot.
+To use the plugin the you simply need to plug in the MIDI device before starting Godot.
 When the device is correctly connected, then Godot will print a message into the console.
 
-To add a new chord or melody into the plugin, the user needs to push either the "add chord" or the "add melody" buttons above the chord and melody registers.
+To add a new chord or melody into the plugin, you need to push either the "add chord" or the "add melody" buttons above the chord and melody registers. 
 
-When a new chord or melody has been added, the user can push the record button to active record mode. Now the user 
+After creating a new chord or melody you can name it by changing the name that by default says "new chord" or "new melody".
+
+When a new chord or melody has been added and named, you can click the record button above the register to active record mode. Now you can tap on the chord or melody you want to record. After a melody or chord is selected, simply play it on the midi device. Afterwards click the record button again and the new chord or melody will be saved. This Same function can also be used to change an existing chord or melody.
+
+When you need to delete a chord or melody, press the delete button above the register to enter delete mode. Now just select the chord or melody to delete. 
+
+Once the desired chords and melodies have been added to the register, you can easily use them in your code. Just use 
+"if (MidiAnalyzer.get_current_chord == "[chord name]")"
+or
+"if (MidiAnalyzer.get_current_melody == "[melody name]")"
+to activate the code inside the If-Statement as soon as the corresponding chord or melody is played. 
