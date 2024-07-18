@@ -22,7 +22,9 @@ var key_to_change = ""
 var list_of_notes = Array()
 
 var config = ConfigFile.new()
+var settings = ConfigFile.new()
 var CONFIG_FILE_PATH = "res://addons/GMLMK2/Config.cfg"
+var SETTINGS_FILE_PATH = "user://game_settings.cfg"
 
 
 func _ready():
@@ -87,7 +89,9 @@ func _create_detailed_event_list():
 			var input_label = button.find_child("LabelInput")
 			
 			action_label.text = key
-			
+			var value = config.get_value(section, key)
+			settings.set_value(section, key, value)
+			settings.save(SETTINGS_FILE_PATH)
 			for note in config.get_value(section, key):
 				input_label.text = input_label.text + "|" + note
 			input_label.text = input_label.text + "|"
@@ -162,10 +166,6 @@ func _on_record_button_pressed(record_button, delete_button):
 		record_button.find_child("Label").add_theme_color_override("font_color", Color.ORANGE)
 		is_deleting = false
 		delete_button.find_child("Label").remove_theme_color_override("font_color")
-		for item in event_list.get_children():
-			button = item
-			label_input = button.find_child("LabelInput")
-			label_input.text = "Click Me"
 	
 	else:
 		is_recording = false
@@ -191,7 +191,9 @@ func _on_delete_button_pressed(record_button, delete_button):
 
 	else: 
 		config.save(CONFIG_FILE_PATH)
+		settings.save(SETTINGS_FILE_PATH)
 		config.load(CONFIG_FILE_PATH)
+		settings.load(SETTINGS_FILE_PATH)
 		
 		is_deleting = false
 		delete_button.find_child("Label").remove_theme_color_override("font_color")
@@ -212,6 +214,7 @@ func _select_button_to_change(button, section, key):
 	if is_deleting:
 		button.queue_free()
 		config.erase_section_key(section, key)
+		settings.erase_section_key(section, key)
 		
 	elif is_recording && button_to_change == null:
 		button.find_child("LabelEvent").editable = true

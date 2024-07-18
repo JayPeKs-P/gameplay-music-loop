@@ -19,7 +19,7 @@ var event_to_remap = Array()
 var remapping_button = null
 
 var config = ConfigFile.new()
-var SETTINGS_FILE_PATH = "res://Scenes/GUI/Resources/game_settings.cfg"
+var SETTINGS_FILE_PATH = "user://game_settings.cfg"
 
 func _ready():
 	config.load(SETTINGS_FILE_PATH)
@@ -93,7 +93,7 @@ func _select_button_to_change(button, section, key, _notes):
 func _on_save_button_pressed():
 	config.save(SETTINGS_FILE_PATH)
 	config.load(SETTINGS_FILE_PATH)
-	get_tree().change_scene_to_file("res://Scenes/GUI/Main Menu.tscn")
+	get_tree().quit()
 
 func _on_midi_analyzer_note_pressed(note_name):
 	if is_remapping:

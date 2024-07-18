@@ -62,7 +62,7 @@ size_flags_horizontal = 3
 [node name="SaveButton" type="Button" parent="PanelContainerM/MarginContainerM/VBoxContainerM"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "Save and Back to Main Menu
+text = "Save and Quit to Desktop
 "
 
 [node name="MidiAnalyzer" parent="." instance=ExtResource("2_lol4j")]

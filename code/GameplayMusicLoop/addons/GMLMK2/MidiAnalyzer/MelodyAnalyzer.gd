@@ -1,6 +1,7 @@
 @tool
 extends Node
 
+
 signal melodyComplete(melodyName)
 
 var current_melody = null
@@ -9,8 +10,7 @@ var melodyDictionary = Dictionary()
 var melodyNumber
 
 var config = ConfigFile.new()
-var SETTINGS_FILE_PATH = "res://Scenes/GUI/Resources/game_settings.cfg"
-var CONFIG_FILE_PATH = "res://addons/GMLMK2/Config.cfg"
+var SETTINGS_FILE_PATH = "user://game_settings.cfg"
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -44,9 +44,6 @@ func _on_melody_complete(melodyName):
 	current_melody = null
 
 func _initiate_melodydictionary():
-	if !FileAccess.file_exists(SETTINGS_FILE_PATH):
-		config.load(CONFIG_FILE_PATH)
-		config.save(SETTINGS_FILE_PATH)
 	config.load(SETTINGS_FILE_PATH)
 	for key in config.get_section_keys("Melodies"):
 		melodyDictionary[key] = config.get_value("Melodies", key)
