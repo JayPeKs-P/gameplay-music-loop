@@ -14,3 +14,6 @@ Once the desired chords and melodies have been added to the register, you can ea
 or
 "if (MidiAnalyzer.get_current_melody == "[melody name]")"
 to activate the code inside the If-Statement as soon as the corresponding chord or melody is played. 
+
+Note for Game Build:
+On first startup on the game, the game needs to be restarted once to work.
