@@ -1,0 +1,12 @@
+Meeting with Prof. Hannes Ritschel (15.11.2023)
+
+- Plugin/ Game needs to be cross OS (runs on PC with integrated GPU) -> Godot makes that easy
+- Notes need to be changeable without recompiling the game
+- MIDI or OSC signals for input
+- Game type? -> 2D platformer
+- Input device is an electronic organ
+
+-> we will build a plugin for godot
++to simplify the integration of this mechanic in new projects
++to easily create functions for godots integrated language
++if enough time: interface mood of a melody (maybe record the melody or chord with an instrument)

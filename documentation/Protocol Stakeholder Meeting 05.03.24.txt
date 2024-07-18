@@ -1,0 +1,9 @@
+- presented the current iteration of our project to our stakeholder
+ -> worked as intended on the organ
+ -> stakeholder was happy with our progres
+
+-we talked about our next steps
+ -> we agreed to for now continue our work on the plugin and then 
+    start to create a game 
+
+ -> if we had any questions we will plan a new meeting

@@ -8,3 +8,29 @@ All the notes of any given chord are saved in an array. Additionally all notes t
 
 MelodyAnalyzer:
 All the notes of any given melody are saved in order in an array. Whenever a note is played, the algorithm checks if the played note is the first note in any of the melody arrays. If this is the case, then the array pops the first note, now making the second note the new first one in the array. If within two seconds the next note in the array is played it pops that one as well. This process continues until the array is empty, at which point the algorithm sends out a signal with the name of the melody as a parameter. If the next note of a melody is not played within two seconds, then the array gets reset.
+
+plugin.gd:
+Handles the startup and termination of the interface of the plugin.
+
+Interface.gd:
+Handles all functions of the interface of our plugin. Creates a list filled with buttons, that are each assigned to a presaved key in a config file. On creating this list another config file (the settings used for our game) is also updated. The _clear_event_list function removes all children of our list when called. A checkbox on the top can be used to put the plugin into compact mode, which removes some information from the screen. Depending on the chosen mode, either the _create_detailed/compact_event_list. Those load the config and handle its data. _add_system_buttons_to_list creates the record, delete, new chord and new melody buttons. _on_newChord/Melody_button_pressed create a new button of their respecting type. When record is pressed, the _on_record_button_pressed puts the plugin into "record pmode". In this state it is possible to select any of the buttons in the list to change their title or assigned inputs.
+_on_delete_button pressed puts the plugin into delete mode on one press and returns it to normal on a seccond press.
+_select_button_to_change is the function that handles most of the interfaces functionality. It gets asigned to each entry in the config on the lists creation and reacts to the plugin beeing in certain states.
+
+Main Menu.gd:
+Handles the functionality of the main menu. Also creates a new settings.cfg file if it does not exist.
+
+Options Menu.gd: 
+Works similar to Interface.gd, but only allows for remapping inputs and needs save and quit to be pressed for changes to take effect. Quitting is necessary for the analyzer scripts to reload the changed settings.cfg.
+
+Pause Menu.gd: 
+Handles Pausing and unpausing the game.
+
+Mooving_Platform.gd: 
+Handles the different functionalities of its assigned scene. Can act as a circling platform and a platform that bounces between two directions. Both have the option to be activated by a music input, the variables for this are exported to the Inspector of the main scene. 
+
+Mooving_Water.gd:
+Works very similar to Mooving_Platform.gd.
+
+PlayChar.gd: 
+Handles movement of the player. handle_danger() makes the character invisble and imovable on calling it. reset_player puts him back to a set spawn_point (which is a exported variable for better variability).
