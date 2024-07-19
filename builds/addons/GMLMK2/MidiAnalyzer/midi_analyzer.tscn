@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://50jmcjpet1oc"]
+
+[ext_resource type="Script" path="res://addons/GMLMK2/MidiAnalyzer/MidiAnalyzer.gd" id="1_twtmb"]
+[ext_resource type="Script" path="res://addons/GMLMK2/MidiAnalyzer/ChordAnalyzer.gd" id="2_grl8x"]
+[ext_resource type="Script" path="res://addons/GMLMK2/MidiAnalyzer/MelodyAnalyzer.gd" id="3_qxxea"]
+
+[node name="MidiAnalyzer" type="Node"]
+script = ExtResource("1_twtmb")
+
+[node name="ChordAnalyzer" type="Node" parent="."]
+script = ExtResource("2_grl8x")
+
+[node name="MelodyAnalyzer" type="Node" parent="."]
+script = ExtResource("3_qxxea")
+
+[node name="MelodyTimer" type="Timer" parent="MelodyAnalyzer"]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="note_pressed" from="." to="." method="_on_note_pressed"]
+[connection signal="note_pressed" from="." to="ChordAnalyzer" method="_on_midi_analyzer_note_pressed"]
+[connection signal="note_pressed" from="." to="MelodyAnalyzer" method="_on_midi_analyzer_note_pressed"]
+[connection signal="note_released" from="." to="." method="_on_note_released"]
+[connection signal="note_released" from="." to="ChordAnalyzer" method="_on_midi_analyzer_note_released"]
+[connection signal="chord_detected" from="ChordAnalyzer" to="." method="_on_chord_analyzer_chord_detected"]
+[connection signal="chord_detected" from="ChordAnalyzer" to="ChordAnalyzer" method="_on_chord_detected"]
+[connection signal="melodyComplete" from="MelodyAnalyzer" to="." method="_on_melody_analyzer_melody_complete"]
+[connection signal="melodyComplete" from="MelodyAnalyzer" to="MelodyAnalyzer" method="_on_melody_complete"]
+[connection signal="timeout" from="MelodyAnalyzer/MelodyTimer" to="MelodyAnalyzer" method="_on_melody_timer_timeout"]
